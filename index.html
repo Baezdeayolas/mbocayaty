@@ -32,7 +32,7 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;700;800&family=Karla:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
 
 <style>
   :root{
@@ -352,6 +352,127 @@
   @media (prefers-reduced-motion: reduce){
     html{ scroll-behavior: auto; }
   }
+
+/* ===== Adaptación visual Viví Ayolas → Viví Mbocayaty ===== */
+:root{
+  --verde-oscuro:#244b3b;
+  --verde-vivo:#527d62;
+  --oro-mbocaja:#d6ad68;
+  --azul-yhaguy:#6f9b9b;
+  --arcilla:#b9795d;
+  --fondo:#faf9f5;
+  --fondo-alt:#f0f1e9;
+  --linea:#e4e3d9;
+  --texto:#303a33;
+  --texto-suave:#68736b;
+  --blanco:#fff;
+  --fuente-titulo:"Playfair Display", Georgia, serif;
+  --fuente-texto:"DM Sans", Arial, sans-serif;
+}
+html{scroll-padding-top:100px}
+body{font-family:var(--fuente-texto);font-size:16px;line-height:1.7;background:var(--fondo);color:var(--texto);-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--fuente-titulo);letter-spacing:-.025em;font-weight:600}
+.envoltorio{max-width:1180px;padding-inline:clamp(18px,4vw,42px)}
+header{background:rgba(255,255,255,.94);backdrop-filter:blur(14px);border:0;box-shadow:0 4px 24px rgba(34,57,43,.07)}
+.barra-superior{min-height:82px;padding:13px 0;gap:18px}
+.logo{font-family:var(--fuente-titulo);font-size:1.45rem;letter-spacing:-.03em}
+.logo span{font-family:var(--fuente-texto);font-size:.76rem;font-weight:600;letter-spacing:.04em;color:var(--verde-vivo)}
+nav ul{gap:clamp(12px,2vw,25px);font-size:.88rem;font-weight:600}
+nav a{border:0;padding:9px 0;transition:color .2s ease}
+nav a:hover,nav a:focus-visible{color:var(--verde-vivo);border:0}
+.idiomas{gap:8px;font-weight:700}
+.idiomas a{padding:5px 7px;border-radius:7px}
+.idiomas a[aria-current="true"]{background:var(--fondo-alt);color:var(--verde-oscuro)}
+.hero{padding:22px 0 34px!important;border:0!important}
+.hero-grid{max-width:1400px;margin:auto;grid-template-columns:1fr 1fr;gap:clamp(20px,4vw,54px);padding:0 clamp(18px,4vw,42px);min-height:510px}
+.hero-texto{background:transparent;color:var(--texto);padding:clamp(28px,5vw,70px) 0;justify-content:center}
+.hero-texto h1{color:var(--verde-oscuro);font-size:clamp(2.7rem,5.3vw,5rem);line-height:1.05;max-width:13ch;margin-bottom:22px}
+.hero p{color:var(--texto-suave);font-size:clamp(1rem,1.4vw,1.16rem);max-width:48ch;line-height:1.8}
+.hero-enlaces{gap:10px;margin-top:28px}
+.hero-enlaces a,.cta-enlaces a{border-radius:999px;padding:11px 19px;background:var(--verde-oscuro)!important;color:#fff!important;box-shadow:0 5px 16px rgba(36,75,59,.12);transition:transform .22s ease,box-shadow .22s ease,background .22s ease}
+.hero-enlaces a:nth-child(2),.hero-enlaces a:nth-child(3),.hero-enlaces a:nth-child(4),.hero-enlaces a:nth-child(5){background:#e9eee7!important;color:var(--verde-oscuro)!important;box-shadow:none}
+.hero-enlaces a:hover,.cta-enlaces a:hover{transform:translateY(-3px);box-shadow:0 10px 22px rgba(36,75,59,.16)}
+.hero-fotos{grid-template-rows:1.2fr .8fr;gap:12px;padding:0;min-height:510px}
+.hero-fotos .foto-grande,.hero-fotos .foto-chica{border-radius:20px;overflow:hidden}
+.hero-fotos img{transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+.hero-fotos .foto-grande:hover img,.hero-fotos .foto-chica:hover img{transform:scale(1.045)}
+.hero-fotos .rotulo{background:rgba(36,75,59,.88);color:white;font-family:var(--fuente-texto);font-size:.78rem;letter-spacing:.02em;padding:8px 14px;border-radius:0 12px 0 0}
+section{padding:clamp(48px,7vw,82px) 0;border-color:var(--linea)}
+.encabezado-seccion{margin-bottom:30px;align-items:center}
+.encabezado-seccion h2{font-size:clamp(2rem,3.4vw,2.8rem);line-height:1.15}
+.ver-todos{color:var(--verde-vivo);font-weight:700;transition:color .2s ease}
+.ver-todos:hover{color:var(--verde-oscuro)}
+.fila-tarjetas{grid-template-columns:repeat(auto-fit,minmax(min(100%,245px),1fr));gap:22px}
+.tarjeta{border:1px solid rgba(36,75,59,.09);border-radius:17px;background:#fff;box-shadow:0 8px 26px rgba(35,54,41,.055);transition:transform .25s ease,box-shadow .25s ease}
+.tarjeta:hover{transform:translateY(-6px);box-shadow:0 16px 34px rgba(35,54,41,.11)}
+.tarjeta .foto{aspect-ratio:1.38}
+.tarjeta .foto img{transition:transform .65s ease}
+.tarjeta:hover .foto img{transform:scale(1.04)}
+.tarjeta .cuerpo{padding:19px 20px 21px;border-top:0!important}
+.tarjeta h3{font-family:var(--fuente-texto);font-size:1.08rem;font-weight:700;letter-spacing:-.015em;color:var(--verde-oscuro);margin-bottom:5px}
+.tarjeta p{font-size:.91rem;line-height:1.6;color:var(--texto-suave)}
+#alojamiento .tarjeta,#gastronomia .tarjeta,#atracciones .tarjeta{--acento:transparent}
+.fondo-alterno{background:var(--fondo-alt)}
+.fila-servicios{gap:14px;border:0;grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
+.servicio{border:1px solid var(--linea);border-radius:15px;padding:23px;background:#fff;box-shadow:0 5px 20px rgba(35,54,41,.04);transition:transform .2s ease}
+.servicio:hover{transform:translateY(-4px)}
+.servicio h3{font-family:var(--fuente-texto);font-size:1rem;font-weight:700;color:var(--verde-oscuro)}
+.servicio p{line-height:1.6}
+.mapa-envoltorio iframe{height:clamp(300px,45vw,470px);border:0;border-radius:18px;box-shadow:0 10px 30px rgba(35,54,41,.08)}
+.historia-grid{gap:clamp(28px,5vw,64px)}
+.historia-grid h2{font-size:clamp(2.1rem,3.5vw,3rem);line-height:1.12}
+.historia-grid p{line-height:1.85}
+.foto-historia{border:0;border-radius:18px;box-shadow:0 12px 30px rgba(35,54,41,.1)}
+.cta-negocio{background:linear-gradient(120deg,#244b3b 0%,#416d57 100%);border-radius:0}
+.cta-negocio h2{font-size:clamp(2rem,3.5vw,2.8rem)}
+.cta-enlaces a{background:#fff!important;color:var(--verde-oscuro)!important}
+.cta-enlaces a:last-child{background:#e9eee7!important}
+footer{background:#fff;border-top:1px solid var(--linea);padding:38px 0 28px}
+footer strong{font-family:var(--fuente-titulo);font-size:1.3rem;color:var(--verde-oscuro)}
+/* Aparición progresiva y estados de navegación */
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .65s ease,transform .65s cubic-bezier(.2,.7,.2,1)}
+.reveal.visible{opacity:1;transform:none}
+a:focus-visible{outline:3px solid var(--oro-mbocaja);outline-offset:4px;border-radius:5px}
+@media(max-width:850px){
+ .barra-superior{align-items:flex-start}
+ nav ul{gap:10px 16px}
+ .hero-grid{grid-template-columns:1fr;min-height:0}
+ .hero-texto{padding:38px 0 18px}
+ .hero-texto h1{max-width:16ch;font-size:clamp(2.6rem,9vw,4rem)}
+ .hero-fotos{min-height:360px;grid-template-rows:1.2fr .8fr}
+}
+@media(max-width:600px){
+ .barra-superior{display:grid;grid-template-columns:1fr auto;gap:8px 12px;padding:12px 0}
+ .logo{font-size:1.25rem}
+ header nav{grid-column:1/-1;grid-row:2;overflow-x:auto;max-width:100%;padding:2px 0 5px;scrollbar-width:none}
+ header nav::-webkit-scrollbar{display:none}
+ nav ul{width:max-content;flex-wrap:nowrap;gap:19px;font-size:.82rem}
+ .idiomas{grid-column:2;grid-row:1;align-self:center}
+ .hero{padding-top:8px!important}
+ .hero-grid{gap:12px}
+ .hero-texto{padding:30px 0 12px}
+ .hero-texto h1{font-size:clamp(2.45rem,11vw,3.35rem)}
+ .hero-enlaces a{font-size:.82rem;padding:9px 14px}
+ .hero-fotos{min-height:290px;grid-template-rows:175px 105px;gap:8px}
+ section{padding:48px 0}
+ .encabezado-seccion{align-items:flex-start}
+ .fila-tarjetas{grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+ .tarjeta{border-radius:13px}
+ .tarjeta .foto{aspect-ratio:1.08}
+ .tarjeta .cuerpo{padding:13px}
+ .tarjeta h3{font-size:.94rem}
+ .tarjeta p{font-size:.82rem}
+ .fila-servicios{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:0 14px}
+ .servicio{padding:16px}
+ .historia-grid{grid-template-columns:1fr}
+ .pie-grid{flex-direction:column}
+}
+@media(max-width:360px){.fila-tarjetas{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}
+ .reveal{opacity:1;transform:none}
+}
+
 </style>
 </head>
 <body>
@@ -643,5 +764,18 @@ document.getElementById("cta-contacto").innerHTML = `
 document.getElementById("pie-logo").textContent = "Viví Mbocayaty del Yhaguy";
 </script>
 
+<script>
+(function(){
+  const targets=document.querySelectorAll('main section:not(.hero), .tarjeta, .servicio, .foto-historia');
+  if(!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  targets.forEach((el)=>el.classList.add('reveal'));
+  const observer=new IntersectionObserver((entries)=>{
+    entries.forEach((entry)=>{
+      if(entry.isIntersecting){entry.target.classList.add('visible');observer.unobserve(entry.target);}
+    });
+  },{threshold:.12,rootMargin:'0px 0px -35px 0px'});
+  targets.forEach((el)=>observer.observe(el));
+})();
+</script>
 </body>
 </html>
