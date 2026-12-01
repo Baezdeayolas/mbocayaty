@@ -942,6 +942,97 @@ section{scroll-margin-top:100px}
 @media(max-width:650px){.galeria-patronal-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.galeria-patronal{padding:17px}}
 @media(prefers-reduced-motion:reduce){.galeria-patronal-foto img{transition:none}}
 </style>
+
+<style id="mejoras-ui-ux-vivi-mbocayaty">
+/* Navegación desplegable con accesos rápidos */
+header .barra-superior{position:relative;flex-wrap:nowrap!important}
+header .menu-toggle{
+ display:grid!important;place-items:center;flex:0 0 48px;width:48px;height:48px;
+ border:0;border-radius:14px;background:#1e8449;color:#fff;font-size:1.65rem;
+ line-height:1;cursor:pointer;box-shadow:0 3px 10px rgba(20,60,38,.16)
+}
+header .menu-toggle:hover,header .menu-toggle:focus-visible{background:#176b3a;outline:3px solid #d7e8d8;outline-offset:2px}
+header nav{
+ display:none!important;position:absolute!important;top:calc(100% + 8px)!important;
+ right:clamp(12px,3vw,28px)!important;left:auto!important;z-index:80;
+ width:min(540px,calc(100vw - 32px))!important;margin:0!important;padding:14px!important;
+ background:#1e8449!important;border:1px solid rgba(255,255,255,.25);
+ border-radius:22px!important;box-shadow:0 18px 42px rgba(13,38,25,.25)!important
+}
+header nav.open{display:block!important}
+header nav ul{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:10px!important;margin:0!important;padding:0!important}
+header nav li{min-width:0}
+header nav a.nav-tarjeta{
+ min-height:112px;display:flex!important;flex-direction:column;align-items:center;justify-content:center;
+ gap:9px;padding:13px 8px!important;border:1px solid rgba(46,65,47,.08)!important;
+ border-radius:17px;background:#f7f0e4;color:#24372c!important;text-align:center;
+ text-decoration:none!important;transition:transform .18s ease,background .18s ease,box-shadow .18s ease
+}
+header nav a.nav-tarjeta:hover,header nav a.nav-tarjeta:focus-visible{
+ background:#fffaf1;transform:translateY(-2px);box-shadow:0 5px 14px rgba(15,40,24,.18);outline:2px solid #f4d9a6;outline-offset:1px
+}
+header nav a.nav-tarjeta:active{transform:scale(.97)}
+.nav-icono{display:grid;place-items:center;width:32px;height:32px;color:#244b3b}
+.nav-icono svg{width:29px;height:29px;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}
+header nav a.nav-tarjeta strong{font-size:.9rem;line-height:1.2;font-weight:900}
+.idiomas{display:flex!important;align-items:center;gap:4px!important;padding:5px;border:1px solid #dce5d9;border-radius:999px;background:#f7f5ed}
+.idiomas a{display:grid;place-items:center;min-width:44px;min-height:40px;padding:0 10px;border-radius:999px;font-size:.88rem;font-weight:900;color:#244b3b!important;text-decoration:none}
+.idiomas a[aria-current="true"]{background:#1e8449;color:#fff!important}
+.idiomas a:focus-visible{outline:3px solid #d6ad68;outline-offset:2px}
+/* Hero: una sola fotografía protagonista; el resto queda en Postales */
+.hero{isolation:isolate!important}
+.hero:after{background:linear-gradient(90deg,rgba(10,27,21,.82) 0%,rgba(10,27,21,.58) 54%,rgba(10,27,21,.2) 100%),linear-gradient(0deg,rgba(10,27,21,.28),transparent 65%)!important}
+.hero .hero-grid{min-height:430px!important;align-items:flex-start!important;text-align:left!important;justify-content:center!important;padding-block:clamp(52px,8vw,94px)!important}
+.hero .hero-texto{display:flex!important;align-items:flex-start!important;max-width:760px!important;padding:0!important}
+.hero .hero-texto h1{order:0!important;margin:0 0 16px!important;color:#fff!important;font-size:clamp(1.8rem,4vw,3.25rem)!important;line-height:1.12!important;letter-spacing:0!important;text-shadow:0 3px 16px rgba(0,0,0,.55)!important}
+.hero .hero-marca{order:1!important;text-shadow:0 3px 18px rgba(0,0,0,.55)!important}
+.hero .hero p{order:2!important;margin:0 0 22px!important;color:#fff!important;text-shadow:0 2px 10px rgba(0,0,0,.65)!important}
+.hero .hero-enlaces{display:flex!important;order:3!important;gap:10px!important}
+.hero .hero-enlaces a{border-radius:999px!important;padding:11px 17px!important;box-shadow:0 3px 12px rgba(0,0,0,.16)}
+.hero .hero-fotos{display:none!important}
+.hero .hero-texto h1:empty{display:none!important}
+/* Jerarquía, lectura y tarjetas */
+.fiestas-etiqueta{margin-bottom:20px!important}
+.fiestas-intro h2{margin-top:0!important}
+.fiesta-detalles>div{padding:20px!important}
+.fiesta-detalles h4{font-size:1.06rem!important;margin-bottom:10px!important}
+.fiesta-detalles ul{margin:0;padding-left:1.25rem;color:#4d5d61;font-size:1rem;line-height:1.65}
+.fiesta-detalles li+li{margin-top:5px}
+.tarjeta{height:100%;border-radius:18px!important;box-shadow:0 8px 22px rgba(34,60,43,.08)!important}
+.tarjeta .foto{aspect-ratio:16/10!important;background:#e9e8df}
+.tarjeta .foto img{width:100%;height:100%;object-fit:cover}
+.tarjeta .cuerpo{min-height:132px;padding:18px!important}
+.tarjeta-cta{display:inline-flex;align-items:center;gap:8px;margin-top:14px;padding:9px 13px;border-radius:999px;background:#1e8449;color:#fff;font-size:.85rem;font-weight:900;text-decoration:none}
+.tarjeta-cta:hover,.tarjeta-cta:focus-visible{background:#176b3a;outline:2px solid #d6ad68;outline-offset:2px}
+#lista-alojamiento{align-items:stretch}
+@media(min-width:761px){
+ header nav{right:72px!important}
+ .hero .hero-grid{max-width:1120px!important;margin-inline:auto!important}
+}
+@media(max-width:760px){
+ header .barra-superior{gap:8px!important;min-height:76px!important}
+ .logo-emblema img{width:48px!important;height:48px!important;max-width:48px!important}
+ .logo-emblema .logo-nombre{font-size:1.12rem!important}
+ header nav{left:12px!important;right:12px!important;width:auto!important}
+ header nav ul{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:9px!important}
+ header nav a.nav-tarjeta{min-height:104px}
+ .hero .hero-grid{min-height:390px!important;padding:58px 20px!important}
+ .hero .hero-texto{align-items:flex-start!important;text-align:left!important}
+ .hero .hero-texto h1{font-size:clamp(1.7rem,7vw,2.5rem)!important}
+ .hero .hero p{font-size:1.02rem!important;line-height:1.55!important}
+ .idiomas a{min-width:40px;min-height:38px}
+ .fiesta-detalles ul{font-size:1rem;line-height:1.65}
+ .fila-tarjetas#lista-alojamiento{grid-auto-columns:minmax(82%,1fr)!important}
+}
+@media(max-width:370px){
+ .logo-emblema .logo-nombre{font-size:1rem!important}
+ .logo-emblema img{width:42px!important;height:42px!important;max-width:42px!important}
+ .idiomas a{min-width:35px;padding-inline:7px}
+}
+@media(prefers-reduced-motion:reduce){
+ header nav a.nav-tarjeta{transition:none!important}
+}
+</style>
 </head>
 <body>
 
@@ -1146,11 +1237,12 @@ const FOTO_IGLESIA = "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wCEAAk
 const SITE_DATA = {
 
   nav: [
-    { texto: "Dónde quedarte", href: "#alojamiento" },
-    { texto: "Dónde comer", href: "#gastronomia" },
-    { texto: "Atracciones", href: "#atracciones" },
-    { texto: "Info práctica", href: "#info-practica" },
-    { texto: "Historia", href: "#historia" },
+    { texto: "Alojamientos", href: "#alojamiento", icono: "bed" },
+    { texto: "Dónde comer", href: "#gastronomia", icono: "utensils" },
+    { texto: "Qué hacer", href: "#atracciones", icono: "sun" },
+    { texto: "Servicios", href: "#info-practica", icono: "cross" },
+    { texto: "Mapa", href: "#mapa", icono: "map" },
+    { texto: "Historia", href: "#historia", icono: "book" },
   ],
 
   hero: {
@@ -1261,8 +1353,16 @@ function armarLista(id, items, color){
   `).join("");
 }
 
+const iconosNav = {
+  bed: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18v-7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v7M3 14h18M5 9V6h5a3 3 0 0 1 3 3M3 18v2m18-2v2"/></svg>',
+  utensils: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3v7m-3-7v4a3 3 0 0 0 6 0V3M7 10v11M16 3v18m0-18c3 2 4 5 4 8h-4"/></svg>',
+  sun: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="4"/><path d="M12 1v2m0 12v2M4.2 4.2l1.4 1.4m12.8 0 1.4-1.4M1 9h3m16 0h3M3 20c2-2 4-2 6 0s4 2 6 0 4-2 6 0"/></svg>',
+  cross: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 3h4v7h7v4h-7v7h-4v-7H3v-4h7z"/></svg>',
+  map: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3zM9 3v15m6-12v15"/></svg>',
+  book: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4.5A3.5 3.5 0 0 1 7.5 1H20v18H7.5A3.5 3.5 0 0 0 4 22zM4 4.5v17.5M8 5h8m-8 4h8"/></svg>'
+};
 document.getElementById("nav-principal").innerHTML = SITE_DATA.nav
-  .map(item => `<li><a href="${item.href}">${item.texto}</a></li>`).join("");
+  .map(item => `<li><a class="nav-tarjeta" href="${item.href}"><span class="nav-icono">${iconosNav[item.icono] || ""}</span><strong>${item.texto}</strong></a></li>`).join("");
 
 document.getElementById("pie-nav").innerHTML = SITE_DATA.nav
   .map(item => `<li><a href="${item.href}">${item.texto}</a></li>`).join("");
