@@ -862,6 +862,7 @@ header nav a:hover,header nav a:focus-visible{color:#b65d32!important;text-decor
     <div>
       <strong id="pie-logo"></strong>
       <p>Guía turística comunitaria de Mbocayaty del Yhaguy · Hecha por y para la comunidad</p>
+      <p id="contador-visitas" aria-live="polite" style="margin-top:10px;font-size:.78rem;color:var(--texto-suave)">Visitas: <span>cargando…</span></p>
     </div>
     <nav aria-label="Pie de página"><ul id="pie-nav"></ul></nav>
   </div>
@@ -1075,5 +1076,28 @@ document.getElementById("pie-logo").textContent = "Viví Mbocayaty del Yhaguy";
  }
 })();
 </script>
+
+<script>
+(function(){
+  const contador = document.querySelector('#contador-visitas span');
+  if (!contador) return;
+  fetch('/api/visitas', { method: 'POST' })
+    .then(response => {
+      if (!response.ok) throw new Error('Respuesta no válida');
+      return response.json();
+    })
+    .then(data => {
+      if (Number.isFinite(Number(data.total))) {
+        contador.textContent = Number(data.total).toLocaleString('es-PY');
+      } else {
+        contador.textContent = 'No disponible';
+      }
+    })
+    .catch(() => {
+      contador.textContent = 'No disponible';
+    });
+})();
+</script>
+
 </body>
 </html>
