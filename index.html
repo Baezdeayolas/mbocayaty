@@ -909,6 +909,25 @@ section{scroll-margin-top:100px}
   *,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}
 }
 
+
+
+/* ===== Banner publicitario rotativo ===== */
+.publicidad-eventos{padding:24px 0 30px;background:#faf9f5}
+.publicidad-tarjeta{padding:clamp(12px,2.2vw,22px);border:1px solid #e7e6dc;border-radius:24px;background:#fff;box-shadow:0 10px 28px rgba(36,75,59,.07)}
+.publicidad-cabecera{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 2px 12px;color:#244b3b}
+.publicidad-cabecera>span:first-child{font-size:.78rem;font-weight:900;letter-spacing:.09em;text-transform:uppercase}
+.publicidad-indicacion{font-size:.72rem;color:#78847b}
+.publicidad-rotador{position:relative;overflow:hidden;border-radius:18px;background:#f7f0e4;aspect-ratio:4/1;touch-action:pan-y}
+.publicidad-enlace{display:block;width:100%;height:100%;outline-offset:4px}
+.publicidad-enlace img{display:block;width:100%;height:100%;object-fit:contain;opacity:1;transition:opacity .55s ease}
+.publicidad-enlace img.cambiando{opacity:0}
+.publicidad-controles{position:absolute;right:14px;bottom:10px;display:flex;gap:7px;padding:6px 9px;border-radius:20px;background:rgba(255,255,255,.78);backdrop-filter:blur(6px)}
+.publicidad-punto{width:8px;height:8px;padding:0;border:0;border-radius:50%;background:#9ba99e;cursor:pointer}
+.publicidad-punto[aria-current="true"]{width:22px;border-radius:8px;background:#244b3b}
+.publicidad-punto:focus-visible{outline:2px solid #244b3b;outline-offset:3px}
+@media(max-width:600px){.publicidad-eventos{padding:18px 0 22px}.publicidad-tarjeta{padding:10px;border-radius:18px}.publicidad-rotador{border-radius:13px;aspect-ratio:4/1}.publicidad-cabecera{align-items:flex-start;flex-direction:column;gap:2px}.publicidad-controles{right:8px;bottom:6px}}
+@media(prefers-reduced-motion:reduce){.publicidad-enlace img{transition:none!important}}
+
 </style>
 
 <style id="reproductor-youtube-mbocayaty-estilos">
@@ -1339,6 +1358,20 @@ header .idiomas a:active{transform:scale(.96)}
           </div>
         </div>
       </article>
+    </div>
+  </section>
+
+  <section id="publicidad-eventos" class="publicidad-eventos" aria-label="Eventos y auspiciantes">
+    <div class="envoltorio">
+      <div class="publicidad-tarjeta">
+        <div class="publicidad-cabecera"><span>Eventos y auspiciantes</span><span class="publicidad-indicacion">Anuncios de la comunidad</span></div>
+        <div class="publicidad-rotador" id="publicidad-rotador" aria-roledescription="carrusel" aria-label="Anuncios">
+          <a class="publicidad-enlace" id="publicidad-enlace" href="#fiestas-patronales">
+            <img id="publicidad-imagen" alt="" src="" />
+          </a>
+          <div class="publicidad-controles" id="publicidad-controles" aria-label="Elegir anuncio"></div>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -1784,5 +1817,65 @@ document.getElementById("pie-logo").textContent = "Viví Mbocayaty del Yhaguy";
   document.addEventListener('keydown',event=>{if(event.key==='Escape') close();});
 })();
 </script>
+
+
+<script id="publicidad-rotativa-script">
+(function(){
+  const root=document.getElementById('publicidad-rotador');
+  const image=document.getElementById('publicidad-imagen');
+  const link=document.getElementById('publicidad-enlace');
+  const controls=document.getElementById('publicidad-controles');
+  if(!root||!image||!link||!controls) return;
+
+  const svg=(bg,title,subtitle,details,button,light=false)=>{
+    const fg=light?'#ffffff':'#004d40';
+    const sub=light?'#f8d98a':'#8d6e63';
+    const detail=light?'#ffffff':'#333333';
+    const buttonBg=light?'#ffffff':'#1e8449';
+    const buttonFg=light?'#1e8449':'#ffffff';
+    return 'data:image/svg+xml;charset=UTF-8,'+encodeURIComponent(
+      '<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="300" viewBox="0 0 1200 300"><rect width="1200" height="300" fill="'+bg+'"/><circle cx="1090" cy="50" r="180" fill="'+(light?'#ffffff':'#1e8449')+'" opacity=".08"/><g font-family="Arial,sans-serif"><text x="42" y="82" font-size="39" font-weight="700" fill="'+fg+'">'+title+'</text><text x="44" y="145" font-size="30" font-weight="700" fill="'+sub+'">'+subtitle+'</text><text x="44" y="205" font-size="22" fill="'+detail+'">'+details+'</text><rect x="890" y="225" width="270" height="54" rx="27" fill="'+buttonBg+'"/><text x="1025" y="260" text-anchor="middle" font-size="20" font-weight="700" fill="'+buttonFg+'">'+button+'</text></g></svg>'
+    );
+  };
+  const banners=[
+    {id:'banner_patronales_mbocayaty',alt:'Banner publicitario de las Fiestas Patronales de Mbocayaty, 1 de enero de 2027 con actividades tradicionales',imageUrl:svg('#F7F0E4','¡VIVÍ LAS PATRONALES DE MBOCAYATY!','1° DE ENERO 2027','Corrida de Toros • Jineteada • Domas • Fiesta Popular','¡Vivílas! Ver más'),linkUrl:'#fiestas-patronales'},
+    {id:'banner_patronales_san_blas',alt:'Banner publicitario de las Fiestas Patronales de San Blas, febrero de 2027 con actividades tradicionales',imageUrl:svg('#1E8449','¡FIESTAS PATRONALES DE SAN BLAS!','VIERNES, SÁBADO Y DOMINGO','Corrida de Toros • Domas • Jineteada • Fiesta Popular','Ver festividad',true),linkUrl:'#fiestas-patronales'}
+  ];
+  let current=0,paused=false,timer=null;
+  const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function show(index){
+    current=(index+banners.length)%banners.length;
+    const item=banners[current];
+    image.classList.add('cambiando');
+    window.setTimeout(()=>{
+      image.src=item.imageUrl;
+      image.alt=item.alt;
+      link.href=item.linkUrl;
+      link.removeAttribute('target');
+      link.removeAttribute('rel');
+      image.classList.remove('cambiando');
+    },reduced?0:260);
+    controls.querySelectorAll('button').forEach((button,i)=>button.setAttribute('aria-current',String(i===current)));
+  }
+  banners.forEach((item,i)=>{
+    const button=document.createElement('button');
+    button.type='button';button.className='publicidad-punto';
+    button.setAttribute('aria-label','Mostrar anuncio '+(i+1));
+    button.setAttribute('aria-current',String(i===0));
+    button.addEventListener('click',()=>{paused=true;show(i);});
+    controls.appendChild(button);
+  });
+  function stop(){if(timer){clearInterval(timer);timer=null;}}
+  function start(){stop();if(!paused&&!reduced&&banners.length>1)timer=setInterval(()=>show(current+1),4500);}
+  root.addEventListener('mouseenter',()=>{paused=true;stop();});
+  root.addEventListener('mouseleave',()=>{paused=false;start();});
+  root.addEventListener('focusin',()=>{paused=true;stop();});
+  root.addEventListener('focusout',event=>{if(!root.contains(event.relatedTarget)){paused=false;start();}});
+  root.addEventListener('pointerdown',()=>{paused=true;stop();},{passive:true});
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)stop();else start();});
+  show(0);start();
+})();
+</script>
+
 </body>
 </html>
