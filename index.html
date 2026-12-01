@@ -1035,14 +1035,15 @@ header nav a.nav-tarjeta strong{font-size:.9rem;line-height:1.2;font-weight:900}
 </style>
 
 <style id="hero-accesos-al-pie">
-/* Accesos rápidos situados al pie de la fotografía */
+/* Franja de accesos rápidos independiente de la fotografía */
 .hero{position:relative!important;padding-bottom:0!important}
-.hero .hero-grid{padding-bottom:clamp(105px,13vw,132px)!important}
+.hero .hero-grid{padding-bottom:0!important}
 .hero .hero-texto .hero-enlaces{display:none!important}
 .hero-accesos{
- position:absolute;z-index:5;left:0;right:0;bottom:0;
- padding:24px 18px 18px;
- background:linear-gradient(0deg,rgba(12,35,25,.94) 0%,rgba(12,35,25,.76) 70%,rgba(12,35,25,0) 100%)
+ position:relative;z-index:1;width:100%;
+ padding:22px 18px;background:#eef3e9;
+ border-top:1px solid rgba(36,75,59,.10);
+ border-bottom:1px solid rgba(36,75,59,.10)
 }
 .hero-accesos-interior{
  width:min(1120px,100%);margin:0 auto;display:flex;justify-content:center;
@@ -1050,26 +1051,23 @@ header nav a.nav-tarjeta strong{font-size:.9rem;line-height:1.2;font-weight:900}
 }
 .hero-accesos a{
  display:inline-flex;align-items:center;justify-content:center;gap:9px;
- min-height:48px;padding:11px 19px;border:1px solid rgba(247,240,228,.72);
- border-radius:999px;background:#f7f0e4;color:#24372c;
- font-size:.94rem;font-weight:850;text-decoration:none;white-space:nowrap;
- box-shadow:0 4px 13px rgba(0,0,0,.15);
+ min-height:50px;padding:12px 21px;border:1px solid #d5e1d2;
+ border-radius:14px;background:#fffdf7;color:#24372c;
+ font-size:.94rem;font-weight:800;text-decoration:none;white-space:nowrap;
+ box-shadow:0 3px 10px rgba(27,57,39,.09);
  transition:all .2s ease
 }
-.hero-accesos a span{font-size:1.12rem;line-height:1;color:#1e8449}
+.hero-accesos a span{font-size:1.12rem;line-height:1;color:#287447}
 .hero-accesos a:hover,.hero-accesos a:focus-visible{
- background:#e7f0e5;border-color:#fff;transform:translateY(-2px);
- box-shadow:0 8px 18px rgba(0,0,0,.23);outline:2px solid rgba(247,240,228,.55);outline-offset:2px
+ background:#e2eddf;border-color:#b8cdb8;transform:translateY(-2px);
+ box-shadow:0 7px 16px rgba(27,57,39,.14);outline:2px solid rgba(40,116,71,.18);outline-offset:2px
 }
 .hero-accesos a:active{transform:scale(.97)}
 @media(max-width:760px){
- .hero .hero-grid{padding-bottom:128px!important;min-height:420px!important}
- .hero-accesos{padding:18px 12px 14px}
- .hero-accesos-interior{
-  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px
- }
- .hero-accesos a{min-width:0;min-height:44px;padding:10px 8px;font-size:.87rem}
- .hero-accesos a:last-child{grid-column:1/-1;justify-self:center;min-width:48%}
+ .hero-accesos{padding:18px 14px}
+ .hero-accesos-interior{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .hero-accesos a{min-width:0;min-height:48px;padding:11px 8px;font-size:.88rem}
+ .hero-accesos a:last-child{grid-column:1/-1;justify-self:center;width:calc(50% - 5px)}
 }
 @media(prefers-reduced-motion:reduce){.hero-accesos a{transition:none}}
 </style>
@@ -1417,8 +1415,7 @@ document.getElementById("pie-nav").innerHTML = SITE_DATA.nav
 
 document.getElementById("hero-titulo").textContent = SITE_DATA.hero.titulo;
 document.getElementById("hero-texto").textContent = SITE_DATA.hero.texto;
-document.getElementById("hero-enlaces").innerHTML = SITE_DATA.hero.enlaces
-  .map(e => `<a href="${e.href}">${e.texto}</a>`).join("");
+// Los accesos rápidos se renderizan en la franja ubicada debajo del hero.
 
 const { grande, chica } = SITE_DATA.hero.fotos;
 document.getElementById("hero-fotos").innerHTML = `
