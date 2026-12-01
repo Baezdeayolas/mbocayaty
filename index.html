@@ -1071,6 +1071,60 @@ header nav a.nav-tarjeta strong{font-size:.9rem;line-height:1.2;font-weight:900}
 }
 @media(prefers-reduced-motion:reduce){.hero-accesos a{transition:none}}
 </style>
+
+<style id="hero-foto-completa">
+/* Hero fotográfico: conservar el encuadre vertical completo de la iglesia */
+.hero{
+ position:relative!important;display:flex!important;flex-direction:column!important;
+ overflow:visible!important;isolation:isolate!important;background:#173b2c!important;
+ padding:0!important;margin:0!important
+}
+.hero img.hero-fondo{
+ position:relative!important;inset:auto!important;z-index:0!important;
+ display:block!important;width:100%!important;height:auto!important;
+ min-height:0!important;max-height:none!important;aspect-ratio:auto!important;
+ object-fit:contain!important;object-position:center center!important;
+ opacity:1!important;visibility:visible!important
+}
+.hero:after{
+ content:""!important;position:absolute!important;z-index:1!important;
+ top:0!important;left:0!important;right:0!important;height:clamp(190px,32vw,300px)!important;
+ bottom:auto!important;pointer-events:none!important;
+ background:linear-gradient(180deg,rgba(8,28,20,.76) 0%,rgba(8,28,20,.48) 58%,rgba(8,28,20,0) 100%)!important
+}
+.hero .hero-grid{
+ position:absolute!important;z-index:2!important;inset:0 0 auto!important;
+ display:block!important;width:100%!important;max-width:none!important;
+ min-height:0!important;height:100%!important;padding:clamp(22px,4vw,48px) clamp(18px,5vw,64px)!important;
+ margin:0!important;pointer-events:none!important
+}
+.hero .hero-texto{
+ display:block!important;max-width:min(720px,88%)!important;
+ padding:0!important;margin:0!important;background:transparent!important;
+ color:#fff!important;pointer-events:auto!important
+}
+.hero .hero-texto h1{
+ max-width:17ch!important;margin:0 0 12px!important;
+ color:#fff!important;font-size:clamp(1.65rem,4vw,3.35rem)!important;
+ line-height:1.08!important;text-shadow:0 2px 16px rgba(0,0,0,.58)!important
+}
+.hero .hero-texto p{
+ max-width:52ch!important;margin:0!important;color:#fff!important;
+ font-size:clamp(.9rem,1.45vw,1.12rem)!important;line-height:1.55!important;
+ text-shadow:0 2px 12px rgba(0,0,0,.7)!important
+}
+.hero .hero-fotos{display:none!important}
+.hero .hero-accesos{position:relative!important;z-index:3!important;margin:0!important;flex:none!important}
+@media(max-width:760px){
+ .hero:after{height:clamp(170px,48vw,260px)!important}
+ .hero .hero-grid{padding:20px 16px!important}
+ .hero .hero-texto{max-width:100%!important}
+ .hero .hero-texto h1{max-width:16ch!important;font-size:clamp(1.55rem,7vw,2.35rem)!important;margin-bottom:9px!important}
+ .hero .hero-texto p{max-width:38ch!important;font-size:.88rem!important;line-height:1.45!important}
+}
+@media(prefers-reduced-motion:reduce){.hero *{transition:none!important}}
+</style>
+
 </head>
 <body>
 
