@@ -1355,6 +1355,116 @@ header .idiomas a:active{transform:scale(.96)}
   }
 }
 </style>
+
+
+<style id="fiestas-patronales-barras-moviles-2027">
+/* En celular, ambas fechas pasan a ser una franja horizontal de ancho completo. */
+@media (max-width: 767px) {
+  .fiesta-principal {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+    align-items: stretch !important;
+    gap: 16px !important;
+  }
+
+  .fiesta-principal .fiesta-fecha {
+    position: static !important;
+    box-sizing: border-box !important;
+    display: grid !important;
+    grid-template-columns: max-content minmax(0, 1fr) !important;
+    grid-template-rows: auto auto !important;
+    align-items: center !important;
+    justify-content: start !important;
+    justify-items: start !important;
+    column-gap: 18px !important;
+    row-gap: 3px !important;
+    width: 100% !important;
+    height: auto !important;
+    min-width: 0 !important;
+    min-height: 104px !important;
+    padding: 14px 20px !important;
+    border-radius: 15px !important;
+    text-align: left !important;
+  }
+
+  .fiesta-principal .fiesta-fecha strong {
+    display: block !important;
+    grid-column: 1 !important;
+    grid-row: 1 / span 2 !important;
+    align-self: center !important;
+    justify-self: start !important;
+    flex: none !important;
+    white-space: nowrap !important;
+    font-size: clamp(3.25rem, 12vw, 4rem) !important;
+    line-height: .98 !important;
+    font-weight: 1000 !important;
+  }
+
+  .fiesta-principal .fiesta-fecha span {
+    grid-column: 2 !important;
+    grid-row: 1 !important;
+    align-self: end !important;
+    min-width: 0 !important;
+    font-size: .88rem !important;
+    line-height: 1.25 !important;
+    letter-spacing: .14em !important;
+    overflow-wrap: normal !important;
+    word-break: normal !important;
+  }
+
+  .fiesta-principal .fiesta-fecha small {
+    grid-column: 2 !important;
+    grid-row: 2 !important;
+    align-self: start !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+    font-size: .86rem !important;
+    line-height: 1.4 !important;
+    overflow-wrap: normal !important;
+    word-break: normal !important;
+  }
+
+  /* Verde oscuro para el 01 de Niño Salvador del Mundo. */
+  .fiesta-principal:not(.fiesta-san-blas) .fiesta-fecha {
+    background: linear-gradient(135deg, #244b3b, #163a2c) !important;
+    color: #fff !important;
+  }
+  .fiesta-principal:not(.fiesta-san-blas) .fiesta-fecha span,
+  .fiesta-principal:not(.fiesta-san-blas) .fiesta-fecha small {
+    color: #fff !important;
+  }
+
+  /* Rojo vivo y número visible para el 05 de San Blas. */
+  .fiesta-principal.fiesta-san-blas .fiesta-fecha {
+    background: #D91E2A !important;
+    color: #fff !important;
+  }
+  .fiesta-principal.fiesta-san-blas .fiesta-fecha strong {
+    display: block !important;
+  }
+  .fiesta-principal.fiesta-san-blas .fiesta-fecha span,
+  .fiesta-principal.fiesta-san-blas .fiesta-fecha small {
+    color: #fff !important;
+  }
+}
+
+@media (max-width: 380px) {
+  .fiesta-principal .fiesta-fecha {
+    column-gap: 12px !important;
+    padding-inline: 14px !important;
+  }
+  .fiesta-principal .fiesta-fecha strong {
+    font-size: 3.15rem !important;
+  }
+  .fiesta-principal .fiesta-fecha span {
+    font-size: .8rem !important;
+  }
+  .fiesta-principal .fiesta-fecha small {
+    font-size: .78rem !important;
+  }
+}
+</style>
+
 </head>
 <body>
 
