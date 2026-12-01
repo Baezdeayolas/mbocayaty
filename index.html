@@ -1313,48 +1313,13 @@ document.getElementById("pie-logo").textContent = "Viví Mbocayaty del Yhaguy";
 
 
 <div id="reproductor-youtube-mbocayaty" aria-label="Música de Viví Mbocayaty">
-  <div class="yt-panel" id="panel-musica-mbocayaty" aria-hidden="true">
-    <div class="yt-panel-top">
-      <span>♫ Música para acompañar tu visita</span>
-      <button class="yt-close" type="button" aria-label="Cerrar reproductor">×</button>
-    </div>
-    <div class="yt-frame">
-      <iframe title="Lista de música de YouTube" loading="lazy"
-        allow="autoplay; encrypted-media; picture-in-picture; web-share"
-        referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-    </div>
-    <p class="yt-help">Tocá Reproducir en YouTube para escuchar. Podés pausar o cambiar de canción desde el reproductor.</p>
-  </div>
-  <button class="yt-toggle" type="button" aria-expanded="false" aria-controls="panel-musica-mbocayaty">
-    <span aria-hidden="true">♫</span><span>Música</span>
-  </button>
+  <a class="yt-toggle" href="https://www.youtube.com/playlist?list=PLsqKrwMzno_Ug-hZJUQRALdAw7Et-f0s3" target="_blank" rel="noopener noreferrer" aria-label="Abrir la lista de música en YouTube">
+    <span aria-hidden="true">♫</span><span>Escuchar música</span>
+  </a>
 </div>
-<script id="reproductor-youtube-mbocayaty-script">
-(function(){
-  const root=document.getElementById('reproductor-youtube-mbocayaty');
-  if(!root) return;
-  const toggle=root.querySelector('.yt-toggle');
-  const close=root.querySelector('.yt-close');
-  const panel=root.querySelector('.yt-panel');
-  const frame=root.querySelector('iframe');
-  const embed='https://www.youtube-nocookie.com/embed/videoseries?list=PLsqKrwMzno_Ug-hZJUQRALdAw7Et-f0s3';
-  function abrir(){
-    if(!frame.src) frame.src=embed;
-    root.classList.add('abierto');
-    panel.setAttribute('aria-hidden','false');
-    toggle.setAttribute('aria-expanded','true');
-  }
-  function cerrar(){
-    root.classList.remove('abierto');
-    panel.setAttribute('aria-hidden','true');
-    toggle.setAttribute('aria-expanded','false');
-  }
-  toggle.addEventListener('click',function(){
-    if(root.classList.contains('abierto')) cerrar(); else abrir();
-  });
-  close.addEventListener('click',cerrar);
-})();
-</script>
+<style id="reproductor-musica-enlace">
+#reproductor-youtube-mbocayaty .yt-toggle{font-family:inherit;text-decoration:none}
+</style>
 
 </body>
 </html>
