@@ -1125,6 +1125,98 @@ header nav a.nav-tarjeta strong{font-size:.9rem;line-height:1.2;font-weight:900}
 @media(prefers-reduced-motion:reduce){.hero *{transition:none!important}}
 </style>
 
+
+<style id="mejoras-identidad-y-jerarquia">
+/* Identidad de marca: escudo y nombre con presencia, sin competir con navegación */
+header .logo-emblema{
+ gap:14px!important;padding:5px 9px 5px 5px;border-radius:18px;
+ transition:transform .2s ease,filter .2s ease,background .2s ease;
+ transform-origin:left center
+}
+header .logo-emblema img{
+ width:78px!important;height:78px!important;max-width:78px!important;
+ padding:5px;border:1px solid rgba(38,111,72,.18);
+ border-radius:50%!important;background:linear-gradient(145deg,#f5f7ec,#e4eee2);
+ box-shadow:0 4px 13px rgba(28,76,48,.13);
+ mix-blend-mode:normal!important
+}
+header .logo-emblema .logo-nombre{
+ font-size:clamp(1.28rem,2vw,1.62rem)!important;font-weight:800!important;
+ letter-spacing:-.025em!important;line-height:1.04!important;
+ color:#17613d!important;
+ background:linear-gradient(105deg,#174f35 0%,#27804c 48%,#174f35 100%);
+ -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+ position:relative
+}
+header .logo-emblema:hover,header .logo-emblema:focus-visible{
+ transform:translateY(-1px) scale(1.02);filter:drop-shadow(0 5px 10px rgba(31,100,58,.12))
+}
+header .logo-emblema:active{transform:scale(.98)}
+header .logo-emblema img{transition:box-shadow .2s ease,transform .2s ease}
+header .logo-emblema:hover img{transform:rotate(-2deg) scale(1.04);box-shadow:0 7px 18px rgba(28,76,48,.2)}
+@keyframes marca-brillo-suave{
+ 0%,72%,100%{background-position:100% 50%}
+ 84%{background-position:0% 50%}
+}
+header .logo-emblema .logo-nombre{
+ background-size:220% 100%;animation:marca-brillo-suave 8s ease-in-out infinite
+}
+header .menu-toggle{min-width:46px;min-height:46px;border-radius:12px;transition:background .2s ease,transform .2s ease}
+header .menu-toggle:hover{background:#edf4eb;transform:translateY(-1px)}
+header .menu-toggle:active{transform:scale(.97)}
+header .idiomas a{min-width:42px;min-height:40px;display:inline-flex;align-items:center;justify-content:center;border-radius:10px;transition:background .2s ease,transform .2s ease}
+header .idiomas a:active{transform:scale(.96)}
+
+/* Refuerzo de contraste del titular sobre el cielo y la torre */
+.hero:after{
+ background:linear-gradient(180deg,rgba(5,23,15,.84) 0%,rgba(7,27,18,.62) 38%,rgba(8,28,20,.25) 76%,rgba(8,28,20,0) 100%)!important;
+ height:clamp(210px,36vw,340px)!important
+}
+.hero .hero-texto h1,.hero .hero-texto p{
+ color:#fff!important;text-shadow:0 2px 5px rgba(0,0,0,.72),0 5px 18px rgba(0,0,0,.58)!important
+}
+.hero .hero-texto h1{font-weight:850!important;letter-spacing:-.025em!important}
+.hero .hero-texto p{font-weight:600!important}
+
+/* Accesos rápidos: puente visual inmediatamente después de la foto */
+.hero-accesos{background:linear-gradient(110deg,#edf3e8 0%,#f8f4e9 55%,#e8f0e6 100%)!important;padding:23px 18px!important}
+.hero-accesos a{border-radius:15px!important;min-height:50px!important;transition:all .2s ease!important}
+.hero-accesos a:hover,.hero-accesos a:focus-visible{transform:translateY(-2px)!important}
+.hero-accesos a:active{transform:scale(.97)!important}
+
+/* Lectura escaneable en fichas de fiestas y datos */
+.fiestas-etiqueta{margin-bottom:20px!important}
+.fiestas-intro h2{margin-top:0!important}
+.fiesta-detalles>div{padding:22px!important}
+.fiesta-detalles h4{font-size:1.08rem!important;line-height:1.35!important;margin:0 0 12px!important}
+.fiesta-detalles ul{font-size:1.02rem!important;line-height:1.7!important}
+.fiesta-detalles li+li{margin-top:7px!important}
+.fiesta-detalles p{font-size:1rem!important;line-height:1.65!important}
+
+/* Catálogo de alojamientos: imágenes de altura uniforme y CTA visible */
+#lista-alojamiento{align-items:stretch!important}
+#lista-alojamiento .tarjeta{height:100%!important;display:flex!important;flex-direction:column!important}
+#lista-alojamiento .tarjeta .foto{width:100%!important;aspect-ratio:16/10!important;min-height:170px!important;max-height:230px!important;overflow:hidden!important}
+#lista-alojamiento .tarjeta .foto img{width:100%!important;height:100%!important;object-fit:cover!important;display:block!important}
+#lista-alojamiento .tarjeta .cuerpo{display:flex!important;flex:1!important;flex-direction:column!important;align-items:flex-start!important}
+#lista-alojamiento .tarjeta-cta{margin-top:auto!important;display:inline-flex!important;align-items:center!important;min-height:42px!important}
+@media(max-width:760px){
+ header .barra-superior{align-items:center!important}
+ header .logo-emblema{gap:9px!important}
+ header .logo-emblema img{width:52px!important;height:52px!important;max-width:52px!important;padding:3px}
+ header .logo-emblema .logo-nombre{font-size:1.13rem!important}
+ header .menu-toggle{margin-left:auto!important}
+ .hero:after{height:clamp(185px,54vw,270px)!important}
+ .hero-accesos{padding:17px 12px!important}
+ .fiestas-etiqueta{margin-bottom:17px!important}
+ .fiesta-detalles>div{padding:18px!important}
+ #lista-alojamiento .tarjeta .foto{aspect-ratio:16/10!important;min-height:155px!important;max-height:205px!important}
+}
+@media(prefers-reduced-motion:reduce){
+ header .logo-emblema,header .logo-emblema *,header .menu-toggle,header .idiomas a,.hero-accesos a{animation:none!important;transition:none!important}
+ header .logo-emblema:hover,header .logo-emblema:active,header .menu-toggle:hover,header .menu-toggle:active{transform:none!important}
+}
+</style>
 </head>
 <body>
 
