@@ -1314,8 +1314,20 @@ header .idiomas a:active{transform:scale(.96)}
   font-weight:400!important;
   line-height:1.5!important;
 }
+/* San Blas conserva el mismo módulo compacto de 170 × 170 px que enero.
+   Se evita que la tarjeta estire la barra a la altura de todo el contenido. */
+.fiesta-principal.fiesta-san-blas{
+  align-items:start!important;
+}
 .fiesta-principal.fiesta-san-blas .fiesta-fecha{
   position:static!important;
+  box-sizing:border-box!important;
+  width:170px!important;
+  height:170px!important;
+  min-height:170px!important;
+  padding:20px 12px!important;
+  grid-template-columns:max-content minmax(0,1fr)!important;
+  column-gap:10px!important;
   background:#D91E2A!important;
   color:#FFFFFF!important;
 }
@@ -1326,6 +1338,8 @@ header .idiomas a:active{transform:scale(.96)}
 }
 @media(max-width:650px){
   .fiesta-principal .fiesta-fecha{
+    width:100%!important;
+    height:auto!important;
     min-height:0!important;
     padding:12px 18px!important;
     column-gap:12px!important;
