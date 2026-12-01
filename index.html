@@ -593,6 +593,25 @@ footer{border-top:1px solid var(--linea)}
 .hero-fotos .foto-grande,.hero-fotos .foto-chica{display:block!important;}
 @media(max-width:760px){.hero{background-position:center 40%!important;}}
 
+
+/* Fondo visible mediante elemento IMG independiente (no background CSS) */
+.hero{position:relative!important;isolation:isolate!important;overflow:hidden!important;background:#17364a!important;}
+.hero img.hero-fondo{
+  position:absolute!important;inset:0!important;z-index:0!important;
+  display:block!important;width:100%!important;height:100%!important;
+  min-height:100%!important;object-fit:cover!important;object-position:center 43%!important;
+  opacity:1!important;visibility:visible!important;pointer-events:none!important;
+}
+.hero:after{
+  content:""!important;position:absolute!important;inset:0!important;z-index:0!important;
+  display:block!important;pointer-events:none!important;
+  background:linear-gradient(180deg,rgba(12,30,38,.42),rgba(12,30,38,.28) 48%,rgba(12,30,38,.65))!important;
+}
+.hero .hero-grid{position:relative!important;z-index:2!important;}
+.hero .hero-texto{background:transparent!important;}
+.hero .hero-fotos{position:relative!important;z-index:2!important;}
+@media(max-width:760px){.hero img.hero-fondo{object-position:center 40%!important;}}
+
 </style>
 </head>
 <body>
@@ -613,6 +632,7 @@ footer{border-top:1px solid var(--linea)}
 <main id="inicio">
 
   <section class="hero" style="border-top:none;">
+    <img class="hero-fondo" src="https://raw.githubusercontent.com/Baezdeayolas/mbocayaty/main/iglesia-mbocayaty.jpg" alt="" aria-hidden="true" fetchpriority="high">
     <div class="hero-grid">
       <div class="hero-texto">
         <h1 id="hero-titulo"></h1>
