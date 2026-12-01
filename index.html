@@ -922,6 +922,25 @@ section{scroll-margin-top:100px}
 #reproductor-youtube-mbocayaty iframe{display:block;width:100%;height:100%;border:0}
 #reproductor-youtube-mbocayaty .yt-help{margin:9px 2px 0;font-size:12px;line-height:1.45;color:#59675d}
 @media(max-width:600px){#reproductor-youtube-mbocayaty{right:12px;bottom:12px}#reproductor-youtube-mbocayaty .yt-toggle{min-height:48px}}
+
+/* Galería fotográfica de la fiesta patronal del 1 de enero */
+.galeria-patronal{margin:34px 0 8px;padding:clamp(20px,3vw,30px);background:#fff;border:1px solid #e5e8df;border-radius:22px;box-shadow:0 10px 28px rgba(24,54,60,.07)}
+.galeria-patronal-cabecera{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:8px;margin-bottom:18px}
+.galeria-patronal-cabecera h3{margin:4px 0;color:#173b4c;font-size:clamp(1.3rem,3vw,1.8rem)}
+.galeria-patronal-cabecera p{margin:0;color:#65736d;font-size:.92rem}
+.galeria-patronal-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.galeria-patronal-foto{display:block;position:relative;padding:0;overflow:hidden;border:0;border-radius:14px;background:#e7ece5;cursor:zoom-in;aspect-ratio:4/3}
+.galeria-patronal-foto img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .35s ease}
+.galeria-patronal-foto:hover img{transform:scale(1.045)}
+.galeria-patronal-foto:focus-visible{outline:3px solid #a45b2c;outline-offset:3px}
+.galeria-patronal-foto span{position:absolute;right:9px;bottom:9px;padding:5px 9px;border-radius:999px;background:rgba(20,48,37,.78);color:#fff;font-size:.72rem;font-weight:800}
+#visor-patronal{position:fixed;inset:0;z-index:10000;display:none;align-items:center;justify-content:center;padding:22px;background:rgba(9,20,15,.92)}
+#visor-patronal.abierto{display:flex}
+#visor-patronal img{display:block;max-width:min(100%,1100px);max-height:84vh;object-fit:contain;border-radius:10px;box-shadow:0 12px 45px rgba(0,0,0,.35)}
+#visor-patronal-cerrar{position:absolute;top:14px;right:16px;width:46px;height:46px;border:0;border-radius:50%;background:#fff;color:#173b2c;font-size:28px;cursor:pointer}
+#visor-patronal-texto{position:absolute;left:12px;right:12px;bottom:12px;color:#fff;text-align:center;font-size:.9rem}
+@media(max-width:650px){.galeria-patronal-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.galeria-patronal{padding:17px}}
+@media(prefers-reduced-motion:reduce){.galeria-patronal-foto img{transition:none}}
 </style>
 </head>
 <body>
@@ -996,6 +1015,25 @@ section{scroll-margin-top:100px}
           <p class="fiesta-nota">Las actividades previas y los festejos suelen extenderse entre finales de diciembre e inicios de enero.</p>
         </div>
       </article>
+
+      <section id="galeria-nino-salvador" class="galeria-patronal" aria-labelledby="galeria-patronal-titulo">
+        <div class="galeria-patronal-cabecera">
+          <div>
+            <span class="fiesta-tipo">Recuerdos de nuestra comunidad</span>
+            <h3 id="galeria-patronal-titulo">Galería de la fiesta patronal del 1 de enero</h3>
+            <p>Celebración en honor al Niño Salvador del Mundo.</p>
+          </div>
+          <p>Seleccioná una foto para verla ampliada.</p>
+        </div>
+        <div class="galeria-patronal-grid">
+          <button class="galeria-patronal-foto" type="button" data-foto="1" aria-label="Ampliar fotografía 1 de la fiesta patronal"><img src="https://raw.githubusercontent.com/Baezdeayolas/mbocayaty/main/imagenes/fiestas-patronales/01-enero-nino-salvador/foto-001.jpeg" alt="Fiesta patronal del Niño Salvador del Mundo, 1 de enero, fotografía 1" loading="lazy"><span>Ver foto</span></button>
+          <button class="galeria-patronal-foto" type="button" data-foto="2" aria-label="Ampliar fotografía 2 de la fiesta patronal"><img src="https://raw.githubusercontent.com/Baezdeayolas/mbocayaty/main/imagenes/fiestas-patronales/01-enero-nino-salvador/foto-002.jpeg" alt="Fiesta patronal del Niño Salvador del Mundo, 1 de enero, fotografía 2" loading="lazy"><span>Ver foto</span></button>
+          <button class="galeria-patronal-foto" type="button" data-foto="3" aria-label="Ampliar fotografía 3 de la fiesta patronal"><img src="https://raw.githubusercontent.com/Baezdeayolas/mbocayaty/main/imagenes/fiestas-patronales/01-enero-nino-salvador/foto-003.jpeg" alt="Fiesta patronal del Niño Salvador del Mundo, 1 de enero, fotografía 3" loading="lazy"><span>Ver foto</span></button>
+          <button class="galeria-patronal-foto" type="button" data-foto="4" aria-label="Ampliar fotografía 4 de la fiesta patronal"><img src="https://raw.githubusercontent.com/Baezdeayolas/mbocayaty/main/imagenes/fiestas-patronales/01-enero-nino-salvador/foto-004.jpeg" alt="Fiesta patronal del Niño Salvador del Mundo, 1 de enero, fotografía 4" loading="lazy"><span>Ver foto</span></button>
+          <button class="galeria-patronal-foto" type="button" data-foto="5" aria-label="Ampliar fotografía 5 de la fiesta patronal"><img src="https://raw.githubusercontent.com/Baezdeayolas/mbocayaty/main/imagenes/fiestas-patronales/01-enero-nino-salvador/foto-005.jpeg" alt="Fiesta patronal del Niño Salvador del Mundo, 1 de enero, fotografía 5" loading="lazy"><span>Ver foto</span></button>
+          <button class="galeria-patronal-foto" type="button" data-foto="6" aria-label="Ampliar fotografía 6 de la fiesta patronal"><img src="https://raw.githubusercontent.com/Baezdeayolas/mbocayaty/main/imagenes/fiestas-patronales/01-enero-nino-salvador/foto-006.jpeg" alt="Fiesta patronal del Niño Salvador del Mundo, 1 de enero, fotografía 6" loading="lazy"><span>Ver foto</span></button>
+        </div>
+      </section>
       <article class="fiesta-secundaria">
         <div class="fiesta-sec-icono" aria-hidden="true">⛪</div>
         <div>
@@ -1412,5 +1450,35 @@ document.getElementById("pie-logo").textContent = "Viví Mbocayaty del Yhaguy";
 })();
 </script>
 
+
+<script id="galeria-patronal-script">
+(function(){
+  const gallery=document.getElementById('galeria-nino-salvador');
+  if(!gallery) return;
+  const viewer=document.createElement('div');
+  viewer.id='visor-patronal';
+  viewer.setAttribute('role','dialog');
+  viewer.setAttribute('aria-modal','true');
+  viewer.setAttribute('aria-label','Fotografía ampliada de la fiesta patronal');
+  viewer.innerHTML='<button id="visor-patronal-cerrar" type="button" aria-label="Cerrar fotografía">×</button><img alt=""><div id="visor-patronal-texto"></div>';
+  document.body.appendChild(viewer);
+  const large=viewer.querySelector('img');
+  const caption=viewer.querySelector('#visor-patronal-texto');
+  const close=()=>{viewer.classList.remove('abierto');large.removeAttribute('src');};
+  gallery.addEventListener('click',event=>{
+    const button=event.target.closest('.galeria-patronal-foto');
+    if(!button) return;
+    const img=button.querySelector('img');
+    large.src=img.src;
+    large.alt=img.alt;
+    caption.textContent=img.alt;
+    viewer.classList.add('abierto');
+    viewer.querySelector('button').focus();
+  });
+  viewer.querySelector('button').addEventListener('click',close);
+  viewer.addEventListener('click',event=>{if(event.target===viewer) close();});
+  document.addEventListener('keydown',event=>{if(event.key==='Escape') close();});
+})();
+</script>
 </body>
 </html>
