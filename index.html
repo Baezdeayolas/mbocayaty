@@ -709,6 +709,164 @@ header nav a:hover,header nav a:focus-visible{color:#b65d32!important;text-decor
  .fiesta-secundaria{align-items:flex-start;padding:18px}
 }
 
+
+/* ===== Rediseño de usabilidad: diciembre 2026 ===== */
+:root{
+  --verde-oscuro:#244b3b;
+  --verde-vivo:#527d62;
+  --oro-mbocaja:#d6ad68;
+  --azul-yhaguy:#6f9b9b;
+  --arcilla:#b9795d;
+  --fondo:#faf9f5;
+  --fondo-alt:#f0f1e9;
+  --linea:#e4e3d9;
+  --texto:#303a33;
+  --texto-suave:#68736b;
+}
+html{scroll-padding-top:105px}
+body{line-height:1.65}
+.envoltorio{padding-inline:clamp(16px,4vw,42px)}
+header{position:sticky;top:0;z-index:50}
+header .barra-superior{
+  min-height:82px!important;display:flex!important;flex-wrap:nowrap!important;
+  align-items:center!important;gap:clamp(10px,2vw,22px)!important;padding:10px 0!important;
+}
+.logo-emblema img{width:58px!important;height:58px!important;max-width:58px!important}
+.logo-emblema .logo-nombre{font-size:clamp(1.05rem,2vw,1.45rem)!important}
+header nav{
+  display:block!important;position:static!important;order:2!important;margin-left:auto!important;
+  background:transparent!important;padding:0!important;box-shadow:none!important;
+}
+header nav ul{display:flex!important;flex-direction:row!important;flex-wrap:wrap!important;gap:clamp(9px,1.4vw,19px)!important}
+header nav a{display:inline-flex;align-items:center;min-height:42px;padding:8px 2px!important;color:#244b3b!important;font-weight:800!important}
+.menu-toggle{display:none!important}
+.idiomas{order:3!important;display:flex!important;align-items:center;gap:4px!important;margin-left:0!important;flex:0 0 auto}
+.idiomas a{
+  display:inline-flex;align-items:center;justify-content:center;min-width:48px;min-height:44px;
+  padding:9px 12px!important;border:1px solid #d9dfd4;border-radius:11px;
+  color:#244b3b!important;font-size:.9rem!important;font-weight:900!important;text-decoration:none;
+}
+.idiomas a[aria-current="true"]{background:#244b3b!important;color:#fff!important;border-color:#244b3b}
+.idiomas a:focus-visible,.menu-toggle:focus-visible,header nav a:focus-visible{outline:3px solid #d6ad68;outline-offset:3px}
+
+/* Portada: una sola fotografía protagonista y texto con contraste estable. */
+.hero{
+  position:relative!important;isolation:isolate!important;overflow:hidden!important;
+  min-height:clamp(480px,65vw,650px)!important;padding:clamp(54px,8vw,100px) 0!important;
+  background:#173b35!important;border:0!important;
+}
+.hero img.hero-fondo{
+  position:absolute!important;inset:0!important;z-index:-2!important;width:100%!important;height:100%!important;
+  min-height:100%!important;object-fit:cover!important;object-position:center 45%!important;opacity:1!important;
+}
+.hero:after{
+  content:""!important;position:absolute!important;inset:0!important;z-index:-1!important;display:block!important;
+  background:linear-gradient(90deg,rgba(12,35,27,.82) 0%,rgba(12,35,27,.58) 58%,rgba(12,35,27,.25) 100%)!important;
+  clip-path:none!important;pointer-events:none!important;
+}
+.hero .hero-grid{
+  display:flex!important;align-items:center!important;justify-content:flex-start!important;
+  min-height:clamp(350px,45vw,470px)!important;max-width:1180px!important;margin:auto!important;
+  padding-inline:clamp(18px,5vw,56px)!important;text-align:left!important;position:relative!important;z-index:2!important;
+}
+.hero .hero-texto{display:block!important;max-width:650px!important;padding:0!important;background:transparent!important;color:#fff!important}
+.hero .hero-texto h1{
+  max-width:17ch!important;margin:0 0 22px!important;padding:0!important;border:0!important;border-radius:0!important;
+  background:transparent!important;color:#fff!important;font-size:clamp(2.4rem,5.5vw,4.8rem)!important;
+  line-height:1.06!important;letter-spacing:-.025em!important;text-shadow:0 3px 18px rgba(0,0,0,.5)!important;
+}
+.hero .hero p{
+  max-width:52ch!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;
+  background:transparent!important;color:#fff!important;font-size:clamp(1.05rem,1.7vw,1.25rem)!important;
+  line-height:1.7!important;text-shadow:0 2px 12px rgba(0,0,0,.75)!important;
+}
+.hero .hero-enlaces{display:flex!important;flex-wrap:wrap;gap:10px;margin-top:26px}
+.hero .hero-enlaces a{min-height:44px;padding:11px 17px!important;border-radius:999px!important;background:#fff!important;color:#244b3b!important;box-shadow:none!important}
+.hero .hero-fotos{display:none!important}
+
+/* Galería separada de la portada. */
+.galeria-pueblo{padding:clamp(34px,5vw,58px) 0!important;background:#f0f1e9;border-top:0!important}
+.galeria-etiqueta{display:inline-block;margin:0 0 10px;color:#527d62;font-size:.78rem;font-weight:900;letter-spacing:.12em;text-transform:uppercase}
+.galeria-pueblo .encabezado-seccion{margin-bottom:20px}
+.galeria-pueblo h2{margin:0;color:#244b3b}
+.galeria-grid{display:grid;grid-template-columns:1.25fr 1fr;gap:16px}
+.galeria-item{position:relative;margin:0;min-height:210px;overflow:hidden;border-radius:18px;background:#dce4da;box-shadow:0 8px 24px rgba(35,54,41,.08)}
+.galeria-item img{width:100%;height:100%;min-height:210px;max-height:340px;object-fit:cover}
+.galeria-item figcaption{position:absolute;left:0;right:0;bottom:0;padding:28px 16px 13px;color:#fff;font-weight:800;text-shadow:0 1px 5px #000;background:linear-gradient(transparent,rgba(0,0,0,.62))}
+
+/* Fiestas: lectura rápida, mejor aire y etiquetas con separación. */
+.fiestas-intro{margin-bottom:38px!important}
+.fiestas-etiqueta{margin-bottom:15px!important;padding:8px 15px!important}
+.fiestas-intro h2{margin-top:0!important}
+.fiestas-detalles p,.fiestas-detalles li{font-size:1rem!important;line-height:1.7!important}
+.fiestas-detalles ul{margin:0;padding-left:1.2rem;color:#4d5d61}
+.fiestas-detalles li+li{margin-top:5px}
+.fiestas-detalles>div{padding:20px!important}
+
+/* Tarjetas uniformes y fotos en alojamiento. */
+.fila-tarjetas{align-items:stretch}
+.tarjeta{height:100%;overflow:hidden;display:flex;flex-direction:column}
+.tarjeta .foto{position:relative;aspect-ratio:16/10!important;overflow:hidden;background:#e5e9df}
+.tarjeta .foto img{width:100%;height:100%;object-fit:cover}
+.foto-nota{position:absolute;left:10px;bottom:10px;padding:5px 9px;border-radius:999px;background:rgba(25,43,34,.78);color:#fff;font-size:.7rem;font-weight:800}
+.tarjeta .cuerpo{display:flex;flex:1;flex-direction:column;padding:18px!important}
+.tarjeta h3{font-size:1.08rem!important;line-height:1.25!important}
+.tarjeta p{font-size:.95rem!important;line-height:1.6!important}
+.tarjeta-cta{display:inline-flex;align-items:center;justify-content:space-between;gap:12px;margin-top:auto;padding-top:12px;color:#244b3b;font-weight:900;text-decoration:none}
+.tarjeta-cta span{font-size:1.2rem}
+.tarjeta-cta:hover{text-decoration:underline;text-underline-offset:4px}
+.encabezado-seccion{gap:12px}
+
+/* Espaciado y accesibilidad generales. */
+button,a{touch-action:manipulation}
+section{scroll-margin-top:100px}
+@media(max-width:900px){
+  header .barra-superior{min-height:76px!important;flex-wrap:wrap!important}
+  .menu-toggle{
+    display:inline-flex!important;align-items:center;justify-content:center;order:2!important;
+    margin-left:auto!important;min-width:50px;min-height:48px;padding:8px 13px!important;
+    border:1px solid #d9dfd4!important;border-radius:12px!important;background:#fff!important;
+    color:#244b3b!important;font-size:1.55rem!important;line-height:1!important;cursor:pointer;
+  }
+  .idiomas{order:3!important;margin-left:0!important}
+  header nav{
+    display:none!important;position:absolute!important;top:100%!important;left:12px!important;right:12px!important;
+    z-index:60!important;margin:0!important;padding:12px 18px!important;background:#fffdf7!important;
+    border:1px solid #e4e3d9!important;border-radius:0 0 16px 16px!important;
+    box-shadow:0 14px 30px rgba(25,43,34,.16)!important;
+  }
+  header nav.open{display:block!important}
+  header nav ul{display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:2px!important}
+  header nav li{width:100%}
+  header nav a{display:flex!important;min-height:48px!important;padding:11px 5px!important;border-bottom:1px solid #ecece4}
+  .hero{min-height:470px!important}
+  .hero .hero-grid{min-height:350px!important}
+}
+@media(max-width:600px){
+  .envoltorio{padding-inline:18px}
+  header .barra-superior{gap:8px!important}
+  .logo-emblema img{width:48px!important;height:48px!important;max-width:48px!important}
+  .logo-emblema .logo-nombre{font-size:1.12rem!important}
+  .idiomas a{min-width:44px;min-height:44px;padding:8px 10px!important}
+  .hero{min-height:500px!important;padding:52px 0 58px!important}
+  .hero .hero-grid{min-height:380px!important;padding-inline:20px!important}
+  .hero .hero-texto h1{font-size:clamp(2.25rem,10vw,3.4rem)!important;max-width:13ch!important}
+  .hero .hero p{font-size:1rem!important;line-height:1.65!important}
+  .hero .hero-enlaces a{font-size:.88rem!important;padding:10px 14px!important}
+  .galeria-grid{grid-template-columns:1fr;gap:12px}
+  .galeria-item,.galeria-item img{min-height:190px;max-height:240px}
+  .fila-tarjetas#lista-alojamiento{display:grid!important;grid-auto-flow:column!important;grid-auto-columns:minmax(78%,1fr)!important;grid-template-columns:none!important;overflow-x:auto!important;overscroll-behavior-inline:contain;scroll-snap-type:x mandatory;scroll-padding-inline:18px;padding:2px 18px 18px;margin-inline:-18px;gap:14px!important}
+  #lista-alojamiento .tarjeta{scroll-snap-align:start;min-height:100%}
+  .tarjeta .foto{aspect-ratio:16/10!important}
+  .tarjeta .cuerpo{padding:16px!important}
+  .fiestas-intro{margin-bottom:30px!important}
+  .fiestas-etiqueta{margin-bottom:17px!important}
+  .fiesta-detalles>div{padding:17px!important}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}
+}
+
 </style>
 </head>
 <body>
@@ -721,8 +879,8 @@ header nav a:hover,header nav a:focus-visible{color:#b65d32!important;text-decor
       <ul id="nav-principal"></ul>
     </nav>
     <div class="idiomas">
-      <a href="#" aria-current="true">es</a>
-      <a href="#">gn</a>
+      <a href="#" aria-current="true" lang="es" aria-label="Idioma español">ES</a>
+      <a href="#" lang="gn" aria-label="Idioma guaraní">GN</a>
     </div>
   </div>
 </header>
@@ -738,6 +896,18 @@ header nav a:hover,header nav a:focus-visible{color:#b65d32!important;text-decor
         <div class="hero-enlaces" id="hero-enlaces"></div>
       </div>
       <div class="hero-fotos" id="hero-fotos"></div>
+    </div>
+  </section>
+
+  <section id="galeria" class="galeria-pueblo" aria-labelledby="galeria-titulo">
+    <div class="envoltorio">
+      <div class="encabezado-seccion">
+        <div>
+          <span class="galeria-etiqueta">Paisajes y comunidad</span>
+          <h2 id="galeria-titulo">Postales de Mbocayaty</h2>
+        </div>
+      </div>
+      <div class="galeria-grid" id="galeria-fotos"></div>
     </div>
   </section>
 
@@ -761,11 +931,11 @@ header nav a:hover,header nav a:focus-visible{color:#b65d32!important;text-decor
           <div class="fiesta-detalles">
             <div>
               <h4><span aria-hidden="true">📍</span> Lugares habituales</h4>
-              <p>Parroquia Niño Salvador del Mundo, avenida principal y Corralón municipal de Mbocayaty del Yhaguy.</p>
+              <ul><li>Parroquia Niño Salvador del Mundo</li><li>Avenida principal</li><li>Corralón municipal de Mbocayaty del Yhaguy</li></ul>
             </div>
             <div>
               <h4><span aria-hidden="true">🎉</span> Actividades típicas</h4>
-              <p>Celebraciones religiosas, corridas de toros, jineteadas, rodeos y fiestas populares con música en vivo y bandas locales.</p>
+              <ul><li>Celebraciones religiosas</li><li>Corridas de toros, jineteadas y rodeos</li><li>Fiestas populares, música en vivo y bandas locales</li></ul>
             </div>
           </div>
           <p class="fiesta-nota">Las actividades previas y los festejos suelen extenderse entre finales de diciembre e inicios de enero.</p>
@@ -847,7 +1017,7 @@ header nav a:hover,header nav a:focus-visible{color:#b65d32!important;text-decor
     </div>
   </section>
 
-  <section class="cta-negocio" style="border-top:none;">
+  <section id="contacto-negocios" class="cta-negocio" style="border-top:none;">
     <div class="envoltorio">
       <h2>¿Tenés un negocio en Mbocayaty del Yhaguy?</h2>
       <p>Si querés sumar tu alojamiento, comedor o servicio a esta guía, o actualizar tu información, escribime.</p>
@@ -911,9 +1081,9 @@ const SITE_DATA = {
   // En cada elemento, "imagen" puede quedar en "" (usa un marcador de
   // color con el nombre) o tener la URL de tu propia foto.
   alojamiento: [
-    { nombre: "Posada Yhaguy", detalle: "Wi-Fi · Desayuno incluido", imagen: "" },
-    { nombre: "Hospedaje Doña Rosa", detalle: "Ventilador · Cocina compartida", imagen: "" },
-    { nombre: "Rancho Che Roga", detalle: "Estacionamiento · Ambiente rural", imagen: "" },
+    { nombre: "Posada Yhaguy", detalle: "Wi-Fi · Desayuno incluido", imagen: "https://images.unsplash.com/photo-1449158743715-0a90ebb6d2d8?auto=format&fit=crop&w=1000&q=85", ilustrativa: true },
+    { nombre: "Hospedaje Doña Rosa", detalle: "Ventilador · Cocina compartida", imagen: "https://images.unsplash.com/photo-1510798831971-661eb04b3739?auto=format&fit=crop&w=1000&q=85", ilustrativa: true },
+    { nombre: "Rancho Che Roga", detalle: "Estacionamiento · Ambiente rural", imagen: "https://images.unsplash.com/photo-1449158743715-0a90ebb6d2d8?auto=format&fit=crop&w=1000&q=85", ilustrativa: true },
   ],
 
   gastronomia: [
@@ -984,13 +1154,17 @@ function marcador(texto, color){
 function armarLista(id, items, color){
   const contenedor = document.getElementById(id);
   contenedor.innerHTML = items.map(el => `
-    <div class="tarjeta">
-      <div class="foto"><img src="${el.imagen || marcador(el.nombre, color)}" alt="${el.nombre}" loading="lazy"></div>
+    <article class="tarjeta">
+      <div class="foto">
+        <img src="${el.imagen || marcador(el.nombre, color)}" alt="${el.ilustrativa ? "Imagen ilustrativa de alojamiento: " : ""}${el.nombre}" loading="lazy">
+        ${el.ilustrativa ? '<span class="foto-nota">Imagen ilustrativa</span>' : ''}
+      </div>
       <div class="cuerpo">
         <h3>${el.nombre}</h3>
         <p>${el.detalle}</p>
+        ${id === "lista-alojamiento" ? '<a class="tarjeta-cta" href="#contacto-negocios">Consultar alojamiento <span aria-hidden="true">→</span></a>' : ''}
       </div>
-    </div>
+    </article>
   `).join("");
 }
 
@@ -1016,6 +1190,19 @@ document.getElementById("hero-fotos").innerHTML = `
     <span class="rotulo">${chica.etiqueta}</span>
   </div>
 `;
+
+const galeria = document.getElementById("galeria-fotos");
+if (galeria) {
+  galeria.innerHTML = [
+    { imagen: grande.imagen, texto: grande.etiqueta },
+    { imagen: chica.imagen, texto: chica.etiqueta }
+  ].map(foto => `
+    <figure class="galeria-item">
+      <img src="${foto.imagen}" alt="${foto.texto}" loading="lazy">
+      <figcaption>${foto.texto}</figcaption>
+    </figure>
+  `).join("");
+}
 
 armarLista("lista-alojamiento", SITE_DATA.alojamiento, "#3FA66B");
 armarLista("lista-gastronomia", SITE_DATA.gastronomia, "#F0A93B");
@@ -1061,19 +1248,31 @@ document.getElementById("pie-logo").textContent = "Viví Mbocayaty del Yhaguy";
 
 <script>
 (function(){
- const menu=document.querySelector('.menu-toggle');
- const nav=document.querySelector('header nav');
- if(menu&&nav){menu.addEventListener('click',()=>{const open=nav.classList.toggle('open');menu.setAttribute('aria-expanded',String(open));menu.setAttribute('aria-label',open?'Cerrar menú':'Abrir menú');menu.textContent=open?'×':'☰';});nav.addEventListener('click',e=>{if(e.target.closest('a')){nav.classList.remove('open');menu.setAttribute('aria-expanded','false');menu.textContent='☰';}});}
- const gallery=document.getElementById('hero-fotos');
- if(gallery){
-   const old=[...gallery.querySelectorAll('img')];
-   if(old.length>=2){
-     const urls=old.map(x=>x.src), alts=old.map(x=>x.alt);
-     gallery.innerHTML='';
-     const cells=[['foto-grande',0],['foto-chica',1],['mini mini-a',0],['mini mini-b',1],['mini mini-c',0],['mini mini-d',1],['mini mini-e',0],['mini mini-f',1]];
-     cells.forEach(([cls,n])=>{const d=document.createElement('div');d.className=cls;const im=document.createElement('img');im.src=urls[n];im.alt=alts[n]||'Paisaje de Mbocayaty del Yhaguy';im.loading='lazy';d.appendChild(im);gallery.appendChild(d);});
-   }
- }
+  const menu = document.querySelector('.menu-toggle');
+  const nav = document.querySelector('header nav');
+  if (!menu || !nav) return;
+
+  function cerrarMenu(){
+    nav.classList.remove('open');
+    menu.setAttribute('aria-expanded','false');
+    menu.setAttribute('aria-label','Abrir menú');
+    menu.textContent='☰';
+  }
+  menu.addEventListener('click',()=>{
+    const abierto = nav.classList.toggle('open');
+    menu.setAttribute('aria-expanded',String(abierto));
+    menu.setAttribute('aria-label',abierto?'Cerrar menú':'Abrir menú');
+    menu.textContent=abierto?'×':'☰';
+  });
+  nav.addEventListener('click',event=>{
+    if(event.target.closest('a')) cerrarMenu();
+  });
+  document.addEventListener('keydown',event=>{
+    if(event.key==='Escape') cerrarMenu();
+  });
+  document.addEventListener('click',event=>{
+    if(!event.target.closest('header')) cerrarMenu();
+  });
 })();
 </script>
 
