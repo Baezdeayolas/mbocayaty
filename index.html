@@ -1033,6 +1033,46 @@ header nav a.nav-tarjeta strong{font-size:.9rem;line-height:1.2;font-weight:900}
  header nav a.nav-tarjeta{transition:none!important}
 }
 </style>
+
+<style id="hero-accesos-al-pie">
+/* Accesos rápidos situados al pie de la fotografía */
+.hero{position:relative!important;padding-bottom:0!important}
+.hero .hero-grid{padding-bottom:clamp(105px,13vw,132px)!important}
+.hero .hero-texto .hero-enlaces{display:none!important}
+.hero-accesos{
+ position:absolute;z-index:5;left:0;right:0;bottom:0;
+ padding:24px 18px 18px;
+ background:linear-gradient(0deg,rgba(12,35,25,.94) 0%,rgba(12,35,25,.76) 70%,rgba(12,35,25,0) 100%)
+}
+.hero-accesos-interior{
+ width:min(1120px,100%);margin:0 auto;display:flex;justify-content:center;
+ align-items:stretch;flex-wrap:wrap;gap:12px
+}
+.hero-accesos a{
+ display:inline-flex;align-items:center;justify-content:center;gap:9px;
+ min-height:48px;padding:11px 19px;border:1px solid rgba(247,240,228,.72);
+ border-radius:999px;background:#f7f0e4;color:#24372c;
+ font-size:.94rem;font-weight:850;text-decoration:none;white-space:nowrap;
+ box-shadow:0 4px 13px rgba(0,0,0,.15);
+ transition:all .2s ease
+}
+.hero-accesos a span{font-size:1.12rem;line-height:1;color:#1e8449}
+.hero-accesos a:hover,.hero-accesos a:focus-visible{
+ background:#e7f0e5;border-color:#fff;transform:translateY(-2px);
+ box-shadow:0 8px 18px rgba(0,0,0,.23);outline:2px solid rgba(247,240,228,.55);outline-offset:2px
+}
+.hero-accesos a:active{transform:scale(.97)}
+@media(max-width:760px){
+ .hero .hero-grid{padding-bottom:128px!important;min-height:420px!important}
+ .hero-accesos{padding:18px 12px 14px}
+ .hero-accesos-interior{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px
+ }
+ .hero-accesos a{min-width:0;min-height:44px;padding:10px 8px;font-size:.87rem}
+ .hero-accesos a:last-child{grid-column:1/-1;justify-self:center;min-width:48%}
+}
+@media(prefers-reduced-motion:reduce){.hero-accesos a{transition:none}}
+</style>
 </head>
 <body>
 
@@ -1058,9 +1098,17 @@ header nav a.nav-tarjeta strong{font-size:.9rem;line-height:1.2;font-weight:900}
       <div class="hero-texto">
         <h1 id="hero-titulo"></h1>
         <p id="hero-texto"></p>
-        <div class="hero-enlaces" id="hero-enlaces"></div>
       </div>
       <div class="hero-fotos" id="hero-fotos"></div>
+    </div>
+    <div class="hero-accesos" aria-label="Accesos rápidos">
+      <div class="hero-accesos-interior">
+        <a href="#alojamiento"><span aria-hidden="true">⌂</span> Alojamientos</a>
+        <a href="#gastronomia"><span aria-hidden="true">♨</span> Dónde comer</a>
+        <a href="#atracciones"><span aria-hidden="true">☀</span> Qué hacer</a>
+        <a href="#info-practica"><span aria-hidden="true">✚</span> Servicios</a>
+        <a href="#mapa"><span aria-hidden="true">⌖</span> Mapa</a>
+      </div>
     </div>
   </section>
 
