@@ -1245,6 +1245,35 @@ header .idiomas a:active{transform:scale(.96)}
  header .logo-emblema:hover,header .logo-emblema:active,header .menu-toggle:hover,header .menu-toggle:active{transform:none!important}
 }
 </style>
+<style id="san-blas-2027-programa">
+/* Programa San Blas 2027: bloques claros, cómodos y adaptables a móvil. */
+.fiesta-san-blas{align-items:stretch}
+.fiesta-san-blas .fiesta-fecha{position:sticky;top:110px}
+.fiesta-san-blas .fiesta-fecha span{font-size:.86rem;letter-spacing:.1em}
+.fiesta-san-blas .fiesta-fecha strong{display:none}
+.fiesta-san-blas .fiesta-fecha small{margin-top:10px;line-height:1.5}
+.fiesta-san-blas .fiesta-contenido h3{line-height:1.18}
+.san-blas-fecha-completa{margin:0 0 20px!important;color:#52635a!important;font-weight:800;line-height:1.5!important}
+.san-blas-programa{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:20px}
+.san-blas-bloque{min-width:0;margin:0;padding:20px 21px;background:#f5f7f2;border:1px solid #e3e9df;border-radius:16px}
+.san-blas-bloque h4{display:flex;align-items:flex-start;gap:9px;margin:0 0 12px;color:#245943;font-size:1.05rem;line-height:1.35}
+.san-blas-bloque p,.san-blas-bloque ul{margin:0;color:#46574e;font-size:1rem;line-height:1.5}
+.san-blas-bloque ul{padding-left:1.2rem}
+.san-blas-bloque li{padding-left:3px}
+.san-blas-bloque li+li{margin-top:8px}
+.san-blas-musica{grid-column:1/-1}
+.san-blas-musica ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:24px;row-gap:8px}
+.san-blas-musica li+li{margin-top:0}
+.san-blas-cierre{margin:20px 0 0!important;padding:15px 18px;border-left:4px solid #c58a4b;border-radius:0 12px 12px 0;background:#f8f1e5;color:#31523f!important;font-size:1rem;font-weight:800;line-height:1.5!important}
+@media(max-width:650px){
+ .fiesta-san-blas .fiesta-fecha{position:static;min-height:0;display:flex;align-items:center;gap:6px;padding:15px}
+ .fiesta-san-blas .fiesta-fecha span{font-size:.9rem}
+ .fiesta-san-blas .fiesta-fecha small{margin:0;font-size:.82rem}
+ .san-blas-programa{grid-template-columns:1fr;gap:12px;margin-top:17px}
+ .san-blas-bloque{padding:18px}
+ .san-blas-musica{grid-column:auto}
+ .san-blas-musica ul{grid-template-columns:1fr;row-gap:9px}
+}</style>
 </head>
 <body>
 
@@ -1345,41 +1374,44 @@ header .idiomas a:active{transform:scale(.96)}
           <button class="galeria-patronal-foto" type="button" data-foto="6" aria-label="Ampliar fotografía 6 de la fiesta patronal"><img src="https://raw.githubusercontent.com/Baezdeayolas/mbocayaty/main/imagenes/fiestas-patronales/01-enero-nino-salvador/foto-006.jpeg" alt="Fiesta patronal del Niño Salvador del Mundo, 1 de enero, fotografía 6" loading="lazy"><span>Ver foto</span></button>
         </div>
       </section>
-      <article class="fiesta-principal fiesta-san-blas">
+      <article class="fiesta-principal fiesta-san-blas" aria-labelledby="san-blas-titulo">
         <div class="fiesta-fecha">
-          <span>FEBRERO</span>
-          <strong>05</strong>
+          <span>05 FEBRERO</span>
+          <strong aria-hidden="true"></strong>
           <small>5, 6 y 7 de febrero de 2027</small>
         </div>
         <div class="fiesta-contenido">
-          <span class="fiesta-tipo">Otra festividad en la zona</span>
-          <h3>Patronales de San Blas</h3>
-          <p>Una celebración tradicional de la zona que reúne a la comunidad en torno a la fe, las costumbres y el encuentro entre vecinos y visitantes.</p>
-          <div class="fiesta-detalles">
-            <div>
-              <h4><span aria-hidden="true">📅</span> Fechas de celebración</h4>
-              <p>Del <strong>5 al 7 de febrero de 2027</strong>.</p>
-            </div>
-            <div>
-              <h4><span aria-hidden="true">⛪</span> Inicio de la festividad</h4>
-              <p><strong>5 de febrero de 2027</strong>.</p>
-            </div>
+          <span class="fiesta-tipo">Fiesta patronal · 2027</span>
+          <h3 id="san-blas-titulo">Fiestas Patronales de San Blas – Mbocayaty del Yhaguy 2027</h3>
+          <p class="san-blas-fecha-completa">Viernes 5, sábado 6 y domingo 7 de febrero de 2027.</p>
+          <div class="san-blas-programa">
+            <section class="san-blas-bloque" aria-labelledby="san-blas-religiosas">
+              <h4 id="san-blas-religiosas"><span aria-hidden="true">⛪</span> Celebraciones religiosas</h4>
+              <p>Santa Misa, momentos de oración y encuentro fraterno para honrar a nuestro Santo Patrono San Blas.</p>
+            </section>
+            <section class="san-blas-bloque" aria-labelledby="san-blas-ruedo">
+              <h4 id="san-blas-ruedo"><span aria-hidden="true">🐂</span> Tradicional ruedo taurino</h4>
+              <ul>
+                <li>Fausto Giménez y su Cuadrilla</li>
+                <li>Antonio Paraguarí Caballero y su Cuadrilla</li>
+                <li>Ezequiel Chaparro y su Cuadrilla</li>
+              </ul>
+            </section>
+            <section class="san-blas-bloque san-blas-musica" aria-labelledby="san-blas-musica">
+              <h4 id="san-blas-musica"><span aria-hidden="true">🎶</span> Música en vivo y animación</h4>
+              <ul>
+                <li>Banda de los Hermanos Ocampos</li>
+                <li>Banda 25 (Robert y Hernán Vera)</li>
+                <li>Banda Red (Richar Ríos)</li>
+                <li>Energy Pro Audio</li>
+                <li>Music Light</li>
+                <li>Luis Aguilar</li>
+                <li>Aldo Iglesia</li>
+                <li>Flaco del Paraguay</li>
+              </ul>
+            </section>
           </div>
-          <div class="san-blas-artistas">
-            <h4><span aria-hidden="true">🎤</span> Artistas y actividades confirmadas</h4>
-            <div class="san-blas-artista">
-              <span class="san-blas-actividad">Ruedo taurino</span>
-              <p><strong>El gran Fausto Giménez y Cuadrilla</strong> <span class="san-blas-aclaracion">(tradicional ruedo taurino).</span></p>
-            </div>
-            <div class="san-blas-artista">
-              <span class="san-blas-actividad">Amenización musical</span>
-              <p><strong>Elenio Ocampos y la Banda de los Hermanos Ocampos</strong> <span class="san-blas-aclaracion">(como cada año).</span></p>
-            </div>
-            <div class="san-blas-artista san-blas-show">
-              <span class="san-blas-actividad">Show en vivo</span>
-              <p><strong>Robert, Hernán y la Banda 25</strong> <span class="san-blas-confirmado">Confirmados</span></p>
-            </div>
-          </div>
+          <p class="san-blas-cierre">Tres días de fe, tradición, cultura, música y alegría.</p>
         </div>
       </article>
     </div>
@@ -1863,7 +1895,7 @@ document.getElementById("pie-logo").textContent = "Viví Mbocayaty del Yhaguy";
   };
   const banners=[
     {id:'banner_patronales_mbocayaty',alt:'Banner publicitario de las Fiestas Patronales de Mbocayaty, 1 de enero de 2027 con actividades tradicionales',imageUrl:svg('#F7F0E4','¡VIVÍ LAS PATRONALES DE MBOCAYATY!','1° DE ENERO 2027','Corrida de Toros • Jineteada • Domas • Fiesta Popular','¡Vivílas! Ver más'),linkUrl:'#fiestas-patronales'},
-    {id:'banner_patronales_san_blas',alt:'Banner publicitario de las Fiestas Patronales de San Blas, febrero de 2027 con actividades tradicionales',imageUrl:svg('#1E8449','¡FIESTAS PATRONALES DE SAN BLAS!','VIERNES, SÁBADO Y DOMINGO','Corrida de Toros • Domas • Jineteada • Fiesta Popular','Ver festividad',true),linkUrl:'#fiestas-patronales'}
+    {id:'banner_patronales_san_blas',alt:'Fiestas Patronales de San Blas – Mbocayaty del Yhaguy 2027, del 5 al 7 de febrero: celebraciones religiosas, ruedo taurino y música en vivo',imageUrl:svg('#1E8449','¡FIESTAS PATRONALES DE SAN BLAS!','5, 6 Y 7 DE FEBRERO DE 2027','Fe • Ruedo taurino • Música en vivo • Cultura','Ver programación',true),linkUrl:'#fiestas-patronales'}
   ];
   let current=0,paused=false,timer=null;
   const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
