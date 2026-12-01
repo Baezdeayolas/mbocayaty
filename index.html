@@ -568,6 +568,35 @@ footer{border-top:1px solid var(--linea)}
 @media(max-width:600px){.logo-emblema img{width:62px;height:62px}.logo-emblema .logo-nombre{font-size:1rem}}
 @media(prefers-reduced-motion:reduce){.logo-emblema img{animation:none}}
 
+
+/* Fondo fotográfico de portada: iglesia de Mbocayaty del Yhaguy.
+   La imagen se incorpora en la raíz del repositorio como iglesia-mbocayaty.jpg. */
+.hero{
+  background-image:
+    linear-gradient(180deg, rgba(13,31,39,.48) 0%, rgba(13,31,39,.30) 48%, rgba(13,31,39,.68) 100%),
+    url("iglesia-mbocayaty.jpg");
+  background-size: cover;
+  background-position: center 43%;
+  background-repeat: no-repeat;
+}
+.hero-texto,
+.hero-texto h1,
+.hero p{ color:#fff; }
+.hero-texto{
+  background:transparent!important;
+  text-shadow:0 2px 14px rgba(0,0,0,.22);
+}
+.hero-enlaces a{
+  box-shadow:0 5px 18px rgba(0,0,0,.18);
+}
+@media(max-width:760px){
+  .hero{background-position:center 38%;}
+  .hero-texto{padding-top:32px!important;padding-bottom:22px!important;}
+}
+@media(prefers-reduced-motion:reduce){
+  .hero{background-attachment:scroll;}
+}
+
 </style>
 </head>
 <body>
