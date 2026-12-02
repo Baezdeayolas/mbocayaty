@@ -1651,6 +1651,71 @@ header .idiomas a:active{transform:scale(.96)}
   #comunidad .comunidad-intro p{font-size:.94rem}
   #comunidad .comunidad-disqus-marco{padding:10px 8px;border-radius:12px}
 }
+/* ===== Video vertical de la fiesta patronal del 1 de enero ===== */
+.video-patronal{
+  display:flex;
+  justify-content:center;
+  margin:clamp(22px,4vw,38px) auto;
+  padding:0 16px;
+}
+.video-patronal-tarjeta{
+  width:min(100%,560px);
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:16px;
+  padding:clamp(18px,3vw,26px);
+  background:linear-gradient(145deg,#F4F9F6 0%,#EAF2EC 100%);
+  border:1px solid rgba(20,83,45,.18);
+  border-top:4px solid #14532D;
+  border-radius:20px;
+  box-shadow:0 8px 24px rgba(15,76,58,.09);
+  text-align:center;
+}
+.video-patronal-cabecera{max-width:460px}
+.video-patronal-etiqueta{
+  display:inline-block;
+  margin-bottom:8px;
+  color:#287047;
+  font-size:.72rem;
+  font-weight:800;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+}
+.video-patronal-cabecera h3{
+  margin:0 0 7px;
+  color:#173F2B;
+  font-size:clamp(1.2rem,3vw,1.55rem);
+}
+.video-patronal-cabecera p{
+  margin:0;
+  color:var(--texto-suave);
+  line-height:1.55;
+}
+.video-patronal-reproductor{
+  display:block;
+  width:100%;
+  max-width:380px;
+  height:auto;
+  max-height: min(72vh, 680px);
+  object-fit:contain;
+  background:#101810;
+  border-radius:15px;
+  box-shadow:0 8px 22px rgba(0,0,0,.18);
+}
+.video-patronal-facebook{
+  color:#17633B;
+  font-size:.9rem;
+  font-weight:700;
+  text-decoration:underline;
+  text-underline-offset:3px;
+}
+.video-patronal-facebook:hover{color:#0D4328}
+@media(max-width:600px){
+  .video-patronal{margin:22px auto;padding:0 12px}
+  .video-patronal-tarjeta{gap:13px;padding:17px 13px;border-radius:17px}
+  .video-patronal-reproductor{max-width:min(100%,380px);max-height:68vh;border-radius:12px}
+}
 </style>
 
 
@@ -1735,6 +1800,26 @@ header .idiomas a:active{transform:scale(.96)}
           <p class="fiesta-nota">Las actividades previas y los festejos suelen extenderse entre finales de diciembre e inicios de enero.</p>
         </div>
       </article>
+
+      <section class="video-patronal" aria-labelledby="video-patronal-titulo">
+        <div class="video-patronal-tarjeta">
+          <div class="video-patronal-cabecera">
+            <span class="video-patronal-etiqueta">Fiesta patronal · Niño Salvador del Mundo</span>
+            <h3 id="video-patronal-titulo">Video promocional · 1 de enero</h3>
+            <p>Viví la tradición y la celebración de Mbocayaty del Yhaguy.</p>
+          </div>
+          <video
+            class="video-patronal-reproductor"
+            src="imagenes/fiestas-patronales/01-enero-nino-salvador/video-01.mp4"
+            controls
+            preload="metadata"
+            playsinline
+            aria-label="Video promocional de la fiesta patronal del 1 de enero">
+            Tu navegador no puede reproducir este video.
+          </video>
+          <a class="video-patronal-facebook" href="https://www.facebook.com/share/r/1QyKaZV46T/" target="_blank" rel="noopener noreferrer">Ver publicación en Facebook ↗</a>
+        </div>
+      </section>
 
       <section id="galeria-nino-salvador" class="galeria-patronal" aria-labelledby="galeria-patronal-titulo">
         <div class="galeria-patronal-cabecera">
@@ -2359,7 +2444,8 @@ document.getElementById("pie-logo").textContent = "Viví Mbocayaty del Yhaguy";
     "Paisajes y comunidad":"Landscapes and community","Postales de Mbocayaty":"Postcards from Mbocayaty",
     "Tradición y cultura":"Tradition and culture","Viví nuestras fiestas patronales":"Experience our patron saint festivals",
     "Fe, tradición y encuentro: celebraciones que forman parte de la identidad de Mbocayaty del Yhaguy.":"Faith, tradition and togetherness: celebrations that are part of the identity of Mbocayaty del Yhaguy.",
-    "ENERO":"JANUARY","Todos los años":"Every year","Fiesta patronal principal":"Main patron saint festival","Niño Salvador del Mundo":"Child Savior of the World",
+    "ENERO":"JANUARY","Todos los años":"Every year","Fiesta patronal principal":"Main patron saint festival",
+    "Video promocional · 1 de enero":"Promotional video · January 1","Fiesta patronal · Niño Salvador del Mundo":"Patron saint festival · Child Savior of the World","Viví la tradición y la celebración de Mbocayaty del Yhaguy.":"Experience the traditions and celebration of Mbocayaty del Yhaguy.","Ver publicación en Facebook ↗":"View Facebook post ↗","Tu navegador no puede reproducir este video.":"Your browser cannot play this video.","Video promocional de la fiesta patronal del 1 de enero":"Promotional video of the January 1 patron saint festival","Niño Salvador del Mundo":"Child Savior of the World",
     "La fiesta patronal principal de":"The main patron saint festival of","departamento de Cordillera, se celebra cada":"in the Department of Cordillera, is celebrated every","en honor a su santo patrono, el":"in honor of its patron saint, the",
     "Lugares habituales":"Usual locations","Parroquia Niño Salvador del Mundo":"Child Savior of the World Parish","Avenida principal":"Main avenue","Corralón municipal de Mbocayaty del Yhaguy":"Mbocayaty del Yhaguy Municipal Grounds",
     "Actividades típicas":"Traditional activities","Celebraciones religiosas":"Religious celebrations","Corridas de toros, jineteadas y rodeos":"Bull runs, horseback riding displays and rodeos","Fiestas populares, música en vivo y bandas locales":"Community festivals, live music and local bands",
