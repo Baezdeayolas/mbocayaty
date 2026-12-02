@@ -1572,6 +1572,15 @@ header .idiomas a:active{transform:scale(.96)}
 }
 </style>
 
+/* ===== Comunidad y comentarios Disqus ===== */
+#comunidad{background:#f0f1e9}
+#comunidad .comunidad-intro{max-width:700px;margin:0 auto 26px;text-align:center}
+#comunidad .comunidad-intro h2{font-size:clamp(2rem,4vw,2.7rem);margin-bottom:10px}
+#comunidad .comunidad-intro p{color:var(--texto-suave);margin:0}
+#comunidad .comunidad-panel{max-width:900px;margin:0 auto;padding:clamp(18px,3vw,30px);background:#fff;border:1px solid var(--linea);border-radius:18px;box-shadow:0 8px 26px rgba(35,54,41,.055)}
+#disqus_thread{min-height:180px}
+@media(max-width:600px){#comunidad .comunidad-panel{padding:14px;border-radius:14px}}
+
 </head>
 <body>
 
@@ -1798,6 +1807,19 @@ header .idiomas a:active{transform:scale(.96)}
       <h2>¿Tenés un negocio en Mbocayaty del Yhaguy?</h2>
       <p>Si querés sumar tu alojamiento, comedor o servicio a esta guía, o actualizar tu información, escribime.</p>
       <div class="cta-enlaces" id="cta-contacto"></div>
+    </div>
+  </section>
+
+  <section id="comunidad" aria-labelledby="comunidad-titulo">
+    <div class="envoltorio">
+      <div class="comunidad-intro">
+        <h2 id="comunidad-titulo">Comunidad de Mbocayaty</h2>
+        <p>Este es un espacio para compartir experiencias, hacer preguntas y conversar sobre nuestro querido Mbocayaty del Yhaguy. ¡Dejá tu comentario!</p>
+      </div>
+      <div class="comunidad-panel">
+        <div id="disqus_thread"></div>
+        <noscript>Activá JavaScript para ver los <a href="https://disqus.com/?ref_noscript">comentarios de Disqus</a>.</noscript>
+      </div>
     </div>
   </section>
 
@@ -2229,6 +2251,20 @@ document.getElementById("pie-logo").textContent = "Viví Mbocayaty del Yhaguy";
   document.addEventListener('visibilitychange',()=>{if(document.hidden)stop();else start();});
   show(0);start();
 })();
+</script>
+
+
+<script id="disqus-comunidad-script">
+  var disqus_config = function () {
+    this.page.url = 'https://mbocayaty.pages.dev/#comunidad';
+    this.page.identifier = 'vivimbocayaty-comunidad';
+  };
+  (function () {
+    var d = document, s = d.createElement('script');
+    s.src = 'https://vivi-mbocayaty.disqus.com/embed.js';
+    s.setAttribute('data-timestamp', +new Date());
+    (d.head || d.body).appendChild(s);
+  })();
 </script>
 
 </body>
