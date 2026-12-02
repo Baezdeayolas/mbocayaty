@@ -2291,8 +2291,8 @@ document.getElementById("pie-logo").textContent = "Viví Mbocayaty del Yhaguy";
     );
   };
   const banners=[
-    {id:'banner_patronales_mbocayaty',alt:'Banner publicitario de las Fiestas Patronales de Mbocayaty, 1 de enero de 2027 con actividades tradicionales',imageUrl:svg('#F7F0E4','¡VIVÍ LAS PATRONALES DE MBOCAYATY!','1° DE ENERO 2027','Corrida de Toros • Jineteada • Domas • Fiesta Popular','¡Vivílas! Ver más'),linkUrl:'#fiestas-patronales'},
-    {id:'banner_patronales_san_blas',alt:'Fiestas Patronales de San Blas – Mbocayaty del Yhaguy 2027, del 5 al 7 de febrero: celebraciones religiosas, ruedo taurino y música en vivo',imageUrl:svg('#1E8449','¡FIESTAS PATRONALES DE SAN BLAS!','5, 6 Y 7 DE FEBRERO DE 2027','Fe • Ruedo taurino • Música en vivo • Cultura','Ver programación',true),linkUrl:'#fiestas-patronales'}
+    {id:'banner_patronales_mbocayaty',alt:'Banner publicitario de las Fiestas Patronales de Mbocayaty, 1 de enero de 2027 con actividades tradicionales',altEn:'Promotional banner for the Mbocayaty Patron Saint Festival, January 1, 2027, with traditional activities',imageUrl:svg('#F7F0E4','¡VIVÍ LAS PATRONALES DE MBOCAYATY!','1° DE ENERO 2027','Corrida de Toros • Jineteada • Domas • Fiesta Popular','¡Vivílas! Ver más'),imageUrlEn:svg('#F7F0E4','EXPERIENCE MBOCAYATY’S PATRON SAINT FESTIVAL','JANUARY 1, 2027','Bull run • Horseback riding • Traditional shows • Community festival','Discover more'),linkUrl:'#fiestas-patronales'},
+    {id:'banner_patronales_san_blas',alt:'Fiestas Patronales de San Blas – Mbocayaty del Yhaguy 2027, del 5 al 7 de febrero: celebraciones religiosas, ruedo taurino y música en vivo',altEn:'San Blas Patron Saint Festival – Mbocayaty del Yhaguy 2027, February 5–7: religious celebrations, bull ring and live music',imageUrl:svg('#1E8449','¡FIESTAS PATRONALES DE SAN BLAS!','5, 6 Y 7 DE FEBRERO DE 2027','Fe • Ruedo taurino • Música en vivo • Cultura','Ver programación',true),imageUrlEn:svg('#1E8449','SAN BLAS PATRON SAINT FESTIVAL','FEBRUARY 5, 6 AND 7, 2027','Faith • Traditional bull ring • Live music • Culture','View programme',true),linkUrl:'#fiestas-patronales'}
   ];
   let current=0,paused=false,timer=null;
   const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -2301,8 +2301,9 @@ document.getElementById("pie-logo").textContent = "Viví Mbocayaty del Yhaguy";
     const item=banners[current];
     image.classList.add('cambiando');
     window.setTimeout(()=>{
-      image.src=item.imageUrl;
-      image.alt=item.alt;
+      const english=document.documentElement.lang==='en';
+      image.src=english?(item.imageUrlEn||item.imageUrl):item.imageUrl;
+      image.alt=english?(item.altEn||item.alt):item.alt;
       link.href=item.linkUrl;
       link.removeAttribute('target');
       link.removeAttribute('rel');
@@ -2327,6 +2328,8 @@ document.getElementById("pie-logo").textContent = "Viví Mbocayaty del Yhaguy";
   root.addEventListener('pointerdown',()=>{paused=true;stop();},{passive:true});
   document.addEventListener('visibilitychange',()=>{if(document.hidden)stop();else start();});
   show(0);start();
+  document.addEventListener('vivimbocayaty:languagechange',()=>show(current));
+  if(document.documentElement.lang==='en') show(current);
 })();
 </script>
 
@@ -2402,7 +2405,7 @@ document.getElementById("pie-logo").textContent = "Viví Mbocayaty del Yhaguy";
     "Fiesta patronal del Niño Salvador del Mundo, 1 de enero, fotografía 4":"Child Savior of the World patron saint festival, January 1, photo 4",
     "Fiesta patronal del Niño Salvador del Mundo, 1 de enero, fotografía 5":"Child Savior of the World patron saint festival, January 1, photo 5",
     "Fiesta patronal del Niño Salvador del Mundo, 1 de enero, fotografía 6":"Child Savior of the World patron saint festival, January 1, photo 6",
-    "Abrir menú":"Open menu","Cerrar menú":"Close menu","Accesos rápidos":"Quick links","Principal":"Main navigation","Pie de página":"Footer navigation","Elegir anuncio":"Choose an announcement","Select language":"Seleccionar idioma","Idioma español":"Spanish language","English language":"Idioma inglés"
+    "Abrir menú":"Open menu","Cerrar menú":"Close menu","Fotografía ampliada de la fiesta patronal":"Enlarged patron saint festival photo","Cerrar fotografía":"Close photo","Accesos rápidos":"Quick links","Principal":"Main navigation","Pie de página":"Footer navigation","Elegir anuncio":"Choose an announcement","Select language":"Seleccionar idioma","Idioma español":"Spanish language","English language":"Idioma inglés"
   };
   const reverse = Object.fromEntries(Object.entries(translations).map(([es,en])=>[en,es]));
   const attrs = ["aria-label","alt","title","placeholder"];
@@ -2432,6 +2435,7 @@ document.getElementById("pie-logo").textContent = "Viví Mbocayaty del Yhaguy";
       if(link.dataset.lang===lang){link.setAttribute("aria-current","true");}
       else link.removeAttribute("aria-current");
     });
+    document.dispatchEvent(new CustomEvent("vivimbocayaty:languagechange",{detail:{lang}}));
     document.querySelectorAll(".idiomas [data-lang]").forEach(link=>{
       link.addEventListener("click",function(event){
         event.preventDefault();
