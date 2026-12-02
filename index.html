@@ -1664,9 +1664,9 @@ header .idiomas a:active{transform:scale(.96)}
     <nav aria-label="Principal">
       <ul id="nav-principal"></ul>
     </nav>
-    <div class="idiomas">
-      <a href="#" aria-current="true" lang="es" aria-label="Idioma español">ES</a>
-      <a href="#" lang="gn" aria-label="Idioma guaraní">GN</a>
+    <div class="idiomas" aria-label="Select language">
+      <a href="#" data-lang="es" aria-current="true" lang="es" aria-label="Idioma español">ES</a>
+      <a href="#" data-lang="en" lang="en" aria-label="English language">EN</a>
     </div>
   </div>
 </header>
@@ -2335,7 +2335,7 @@ document.getElementById("pie-logo").textContent = "Viví Mbocayaty del Yhaguy";
   var disqus_config = function () {
     this.page.url = 'https://mbocayaty.pages.dev/#comunidad';
     this.page.identifier = 'vivimbocayaty-comunidad';
-    this.language = 'es_ES';
+    this.language = localStorage.getItem('vivimbocayaty-lang') === 'en' ? 'en' : 'es_ES';
   };
   (function () {
     var d = document, s = d.createElement('script');
@@ -2343,6 +2343,129 @@ document.getElementById("pie-logo").textContent = "Viví Mbocayaty del Yhaguy";
     s.setAttribute('data-timestamp', +new Date());
     (d.head || d.body).appendChild(s);
   })();
+</script>
+
+
+<script id="idiomas-vivi-mbocayaty">
+(function(){
+  const translations = {
+    "Alojamientos":"Accommodation","Dónde comer":"Where to eat","Qué hacer":"Things to do","Servicios":"Services","Mapa":"Map","Historia":"History",
+    "Guía turística de Mbocayaty del Yhaguy, Cordillera":"Tourist guide to Mbocayaty del Yhaguy, Cordillera",
+    "Entre esteros, palmares y chacras, a orillas del río Yhaguy. Todo lo que necesitás saber para tu visita, en un solo lugar.":"Among wetlands, palm groves and farms, on the banks of the Yhaguy River. Everything you need to know for your visit, all in one place.",
+    "Entrada a Mbocayaty del Yhaguy":"Entrance to Mbocayaty del Yhaguy","Iglesia parroquial":"Parish church",
+    "Paisajes y comunidad":"Landscapes and community","Postales de Mbocayaty":"Postcards from Mbocayaty",
+    "Tradición y cultura":"Tradition and culture","Viví nuestras fiestas patronales":"Experience our patron saint festivals",
+    "Fe, tradición y encuentro: celebraciones que forman parte de la identidad de Mbocayaty del Yhaguy.":"Faith, tradition and togetherness: celebrations that are part of the identity of Mbocayaty del Yhaguy.",
+    "ENERO":"JANUARY","Todos los años":"Every year","Fiesta patronal principal":"Main patron saint festival","Niño Salvador del Mundo":"Child Savior of the World",
+    "La fiesta patronal principal de":"The main patron saint festival of","departamento de Cordillera, se celebra cada":"in the Department of Cordillera, is celebrated every","en honor a su santo patrono, el":"in honor of its patron saint, the",
+    "Lugares habituales":"Usual locations","Parroquia Niño Salvador del Mundo":"Child Savior of the World Parish","Avenida principal":"Main avenue","Corralón municipal de Mbocayaty del Yhaguy":"Mbocayaty del Yhaguy Municipal Grounds",
+    "Actividades típicas":"Traditional activities","Celebraciones religiosas":"Religious celebrations","Corridas de toros, jineteadas y rodeos":"Bull runs, horseback riding displays and rodeos","Fiestas populares, música en vivo y bandas locales":"Community festivals, live music and local bands",
+    "Las actividades previas y los festejos suelen extenderse entre finales de diciembre e inicios de enero.":"Pre-festival activities and celebrations usually run from late December to early January.",
+    "Recuerdos de nuestra comunidad":"Memories from our community","Galería de la fiesta patronal del 1 de enero":"Gallery of the January 1 patron saint festival",
+    "Celebración en honor al Niño Salvador del Mundo.":"Celebration in honor of the Child Savior of the World.","Seleccioná una foto para verla ampliada.":"Select a photo to view it enlarged.","Ver foto":"View photo",
+    "FEBRERO":"FEBRUARY","5, 6 y 7 de febrero de 2027":"February 5, 6 and 7, 2027","Fiesta patronal · 2027":"Patron saint festival · 2027",
+    "Fiestas Patronales de San Blas – Mbocayaty del Yhaguy 2027":"San Blas Patron Saint Festival – Mbocayaty del Yhaguy 2027",
+    "Viernes 5, sábado 6 y domingo 7 de febrero de 2027.":"Friday, Saturday and Sunday, February 5–7, 2027.",
+    "Santa Misa, momentos de oración y encuentro fraterno para honrar a nuestro Santo Patrono San Blas.":"Holy Mass, moments of prayer and fellowship to honor our patron saint, Saint Blaise.",
+    "Tradicional ruedo taurino":"Traditional bull ring","Música en vivo y animación":"Live music and entertainment",
+    "Tres días de fe, tradición, cultura, música y alegría.":"Three days of faith, tradition, culture, music and joy.",
+    "Eventos y auspiciantes":"Events and sponsors","Anuncios de la comunidad":"Community announcements","Anuncios":"Announcements",
+    "Dónde quedarte":"Where to stay","Ver todos →":"View all →","Qué hacer en Mbocayaty del Yhaguy":"Things to do in Mbocayaty del Yhaguy",
+    "Servicios para el visitante":"Visitor services","Mapa del pueblo":"Town map","Tierra de esteros, palmares y chacras":"A land of wetlands, palm groves and farms","Leé más →":"Read more →",
+    "¿Tenés un negocio en Mbocayaty del Yhaguy?":"Do you own a business in Mbocayaty del Yhaguy?",
+    "Si querés sumar tu alojamiento, comedor o servicio a esta guía, o actualizar tu información, escribime.":"If you would like to add your accommodation, restaurant or service to this guide, or update your information, get in touch.",
+    "Voces de nuestra gente":"Voices of our people","Comunidad de Mbocayaty":"Mbocayaty Community",
+    "Este es un espacio para compartir experiencias, hacer preguntas y conversar sobre nuestro querido Mbocayaty del Yhaguy. ¡Dejá tu comentario!":"This is a space to share experiences, ask questions and talk about our beloved Mbocayaty del Yhaguy. Leave your comment!",
+    "Activá JavaScript para ver los":"Enable JavaScript to view the","comentarios de Disqus":"Disqus comments",
+    "Guía turística comunitaria de Mbocayaty del Yhaguy · Hecha por y para la comunidad":"Community tourism guide to Mbocayaty del Yhaguy · Made by and for the community",
+    "Visitas:":"Visits:","cargando…":"loading…","Imagen ilustrativa":"Illustrative image","Imagen ilustrativa de alojamiento: ":"Illustrative accommodation image: ",
+    "Consultar alojamiento":"Enquire about accommodation","Comida casera":"Home-style food","Panificados · Chipa":"Baked goods · Chipa","Parrilla · Wi-Fi":"Grill · Wi-Fi",
+    "Wi-Fi · Desayuno incluido":"Wi-Fi · Breakfast included","Ventilador · Cocina compartida":"Fan · Shared kitchen","Estacionamiento · Ambiente rural":"Parking · Rural setting",
+    "Paseos y contacto con la naturaleza":"Nature walks and experiences","Recorridos por la zona rural":"Tours of the countryside","Punto de encuentro del pueblo":"The town's gathering place",
+    "Patrimonio local":"Local heritage","Salud":"Healthcare","Puesto de salud y farmacias":"Health clinic and pharmacies",
+    "Transporte":"Transportation","Cómo llegar y moverte por el pueblo":"How to get here and get around town",
+    "Bancos y pagos":"Banks and payments","Cooperativas y puntos de cobro":"Cooperatives and payment points",
+    "Info turística":"Tourist information","Contacto y consultas generales":"Contact and general enquiries",
+    "Río Yhaguy y esteros":"Yhaguy River and wetlands","Chacras y producción agrícola":"Farms and agricultural production","Plaza y costanera":"Town square and waterfront",
+    "Mbocayaty del Yhaguy toma su nombre del guaraní: mbokajaty, «lugar de muchos cocoteros». El distrito está atravesado por el río Yhaguy y su arroyo homónimo, entre esteros, pantanos y extensas llanuras aptas para la agricultura. Ese vínculo con la tierra y el agua sigue marcando el ritmo de la vida local, y hace de la zona un destino de turismo rural y paisaje sereno. [Reemplazá este texto con la historia real de tu pueblo]":"Mbocayaty del Yhaguy takes its name from the Guarani word mbokajaty, meaning “place of many coconut palms.” The district is crossed by the Yhaguy River and its namesake stream, amid wetlands, marshes and wide plains suitable for agriculture. This close relationship with the land and water continues to shape local life, making the area a destination for rural tourism and peaceful landscapes. [Replace this text with the true history of your town]",
+    "Foto histórica o representativa del pueblo":"Historical or representative photo of the town","Logo auspiciante":"Sponsor logo",
+    "WhatsApp":"WhatsApp","Email":"Email","Mostrar anuncio ":"Show announcement ",
+    "Ampliar fotografía 1 de la fiesta patronal":"Enlarge photo 1 of the patron saint festival",
+    "Ampliar fotografía 2 de la fiesta patronal":"Enlarge photo 2 of the patron saint festival",
+    "Ampliar fotografía 3 de la fiesta patronal":"Enlarge photo 3 of the patron saint festival",
+    "Ampliar fotografía 4 de la fiesta patronal":"Enlarge photo 4 of the patron saint festival",
+    "Ampliar fotografía 5 de la fiesta patronal":"Enlarge photo 5 of the patron saint festival",
+    "Ampliar fotografía 6 de la fiesta patronal":"Enlarge photo 6 of the patron saint festival",
+    "Fiesta patronal del Niño Salvador del Mundo, 1 de enero, fotografía 1":"Child Savior of the World patron saint festival, January 1, photo 1",
+    "Fiesta patronal del Niño Salvador del Mundo, 1 de enero, fotografía 2":"Child Savior of the World patron saint festival, January 1, photo 2",
+    "Fiesta patronal del Niño Salvador del Mundo, 1 de enero, fotografía 3":"Child Savior of the World patron saint festival, January 1, photo 3",
+    "Fiesta patronal del Niño Salvador del Mundo, 1 de enero, fotografía 4":"Child Savior of the World patron saint festival, January 1, photo 4",
+    "Fiesta patronal del Niño Salvador del Mundo, 1 de enero, fotografía 5":"Child Savior of the World patron saint festival, January 1, photo 5",
+    "Fiesta patronal del Niño Salvador del Mundo, 1 de enero, fotografía 6":"Child Savior of the World patron saint festival, January 1, photo 6",
+    "Abrir menú":"Open menu","Cerrar menú":"Close menu"
+  };
+  const reverse = Object.fromEntries(Object.entries(translations).map(([es,en])=>[en,es]));
+  const attrs = ["aria-label","alt","title","placeholder"];
+  function translateValue(value,lang){
+    const trimmed=value.trim();
+    const translated=lang==="en" ? translations[trimmed] : reverse[trimmed];
+    if(!translated) return value;
+    const start=value.indexOf(trimmed);
+    return value.slice(0,start)+translated+value.slice(start+trimmed.length);
+  }
+  function applyLanguage(lang){
+    lang=lang==="en"?"en":"es";
+    document.documentElement.lang=lang;
+    document.title=lang==="en"?"Viví Mbocayaty del Yhaguy — Tourist Guide":"Viví Mbocayaty del Yhaguy — Guía turística";
+    const meta=document.querySelector('meta[name="description"]');
+    if(meta) meta.content=lang==="en"?"On the banks of the Yhaguy River, among wetlands, farms and palm groves. Everything you need for your visit to Mbocayaty del Yhaguy, Cordillera.":"A orillas del río Yhaguy, entre esteros, chacras y palmares. Todo lo que necesitás para tu visita a Mbocayaty del Yhaguy, Cordillera.";
+    const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
+    let node;
+    while((node=walker.nextNode())){
+      if(node.parentElement && ["SCRIPT","STYLE","NOSCRIPT"].includes(node.parentElement.tagName)) continue;
+      node.nodeValue=translateValue(node.nodeValue,lang);
+    }
+    document.querySelectorAll(attrs.map(a=>"["+a+"]").join(",")).forEach(el=>{
+      attrs.forEach(a=>{if(el.hasAttribute(a)) el.setAttribute(a,translateValue(el.getAttribute(a),lang));});
+    });
+    document.querySelectorAll(".idiomas [data-lang]").forEach(link=>{
+      if(link.dataset.lang===lang){link.setAttribute("aria-current","true");}
+      else link.removeAttribute("aria-current");
+    });
+    document.querySelectorAll(".idiomas [data-lang]").forEach(link=>{
+      link.addEventListener("click",function(event){
+        event.preventDefault();
+        const next=this.dataset.lang;
+        localStorage.setItem("vivimbocayaty-lang",next);
+        applyLanguage(next);
+        if(window.DISQUS && typeof window.DISQUS.reset==="function"){
+          window.DISQUS.reset({reload:true,config:function(){this.language=next==="en"?"en":"es_ES";this.page.url="https://mbocayaty.pages.dev/#comunidad";this.page.identifier="vivimbocayaty-comunidad";}});
+        }
+      },{once:true});
+    });
+  }
+  const saved=localStorage.getItem("vivimbocayaty-lang");
+  const initial=saved==="en"?"en":"es";
+  applyLanguage(initial);
+  const observer=new MutationObserver(records=>{
+    if(!window.__vivimbocayatyTranslating){
+      window.__vivimbocayatyTranslating=true;
+      records.forEach(record=>{
+        record.addedNodes.forEach(added=>{
+          if(added.nodeType===Node.TEXT_NODE) added.nodeValue=translateValue(added.nodeValue,document.documentElement.lang);
+          else if(added.nodeType===Node.ELEMENT_NODE){
+            const walker=document.createTreeWalker(added,NodeFilter.SHOW_TEXT);
+            let n;while((n=walker.nextNode())) n.nodeValue=translateValue(n.nodeValue,document.documentElement.lang);
+            attrs.forEach(a=>{if(added.hasAttribute(a)) added.setAttribute(a,translateValue(added.getAttribute(a),document.documentElement.lang));});
+            added.querySelectorAll(attrs.map(a=>"["+a+"]").join(",")).forEach(el=>attrs.forEach(a=>{if(el.hasAttribute(a))el.setAttribute(a,translateValue(el.getAttribute(a),document.documentElement.lang));}));
+          }
+        });
+      });
+      window.__vivimbocayatyTranslating=false;
+    }
+  });
+  observer.observe(document.body,{childList:true,subtree:true});
+})();
 </script>
 
 </body>
