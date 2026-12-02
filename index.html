@@ -2402,7 +2402,7 @@ document.getElementById("pie-logo").textContent = "Viví Mbocayaty del Yhaguy";
     "Fiesta patronal del Niño Salvador del Mundo, 1 de enero, fotografía 4":"Child Savior of the World patron saint festival, January 1, photo 4",
     "Fiesta patronal del Niño Salvador del Mundo, 1 de enero, fotografía 5":"Child Savior of the World patron saint festival, January 1, photo 5",
     "Fiesta patronal del Niño Salvador del Mundo, 1 de enero, fotografía 6":"Child Savior of the World patron saint festival, January 1, photo 6",
-    "Abrir menú":"Open menu","Cerrar menú":"Close menu"
+    "Abrir menú":"Open menu","Cerrar menú":"Close menu","Accesos rápidos":"Quick links","Principal":"Main navigation","Pie de página":"Footer navigation","Elegir anuncio":"Choose an announcement","Select language":"Seleccionar idioma","Idioma español":"Spanish language","English language":"Idioma inglés"
   };
   const reverse = Object.fromEntries(Object.entries(translations).map(([es,en])=>[en,es]));
   const attrs = ["aria-label","alt","title","placeholder"];
@@ -2448,23 +2448,30 @@ document.getElementById("pie-logo").textContent = "Viví Mbocayaty del Yhaguy";
   const initial=saved==="en"?"en":"es";
   applyLanguage(initial);
   const observer=new MutationObserver(records=>{
-    if(!window.__vivimbocayatyTranslating){
-      window.__vivimbocayatyTranslating=true;
-      records.forEach(record=>{
-        record.addedNodes.forEach(added=>{
-          if(added.nodeType===Node.TEXT_NODE) added.nodeValue=translateValue(added.nodeValue,document.documentElement.lang);
-          else if(added.nodeType===Node.ELEMENT_NODE){
-            const walker=document.createTreeWalker(added,NodeFilter.SHOW_TEXT);
-            let n;while((n=walker.nextNode())) n.nodeValue=translateValue(n.nodeValue,document.documentElement.lang);
-            attrs.forEach(a=>{if(added.hasAttribute(a)) added.setAttribute(a,translateValue(added.getAttribute(a),document.documentElement.lang));});
-            added.querySelectorAll(attrs.map(a=>"["+a+"]").join(",")).forEach(el=>attrs.forEach(a=>{if(el.hasAttribute(a))el.setAttribute(a,translateValue(el.getAttribute(a),document.documentElement.lang));}));
-          }
-        });
+    if(window.__vivimbocayatyTranslating) return;
+    window.__vivimbocayatyTranslating=true;
+    records.forEach(record=>{
+      if(record.type==="attributes" && attrs.includes(record.attributeName)){
+        const current=record.target.getAttribute(record.attributeName);
+        const translated=translateValue(current,document.documentElement.lang);
+        if(translated!==current) record.target.setAttribute(record.attributeName,translated);
+        return;
+      }
+      record.addedNodes.forEach(added=>{
+        if(added.nodeType===Node.TEXT_NODE){
+          const translated=translateValue(added.nodeValue,document.documentElement.lang);
+          if(translated!==added.nodeValue) added.nodeValue=translated;
+        } else if(added.nodeType===Node.ELEMENT_NODE){
+          const walker=document.createTreeWalker(added,NodeFilter.SHOW_TEXT);
+          let n;while((n=walker.nextNode())){const translated=translateValue(n.nodeValue,document.documentElement.lang);if(translated!==n.nodeValue)n.nodeValue=translated;}
+          attrs.forEach(a=>{if(added.hasAttribute(a)){const v=added.getAttribute(a),t=translateValue(v,document.documentElement.lang);if(t!==v)added.setAttribute(a,t);}});
+          added.querySelectorAll(attrs.map(a=>"["+a+"]").join(",")).forEach(el=>attrs.forEach(a=>{if(el.hasAttribute(a)){const v=el.getAttribute(a),t=translateValue(v,document.documentElement.lang);if(t!==v)el.setAttribute(a,t);}}));
+        }
       });
-      window.__vivimbocayatyTranslating=false;
-    }
+    });
+    window.__vivimbocayatyTranslating=false;
   });
-  observer.observe(document.body,{childList:true,subtree:true});
+  observer.observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:attrs});
 })();
 </script>
 
